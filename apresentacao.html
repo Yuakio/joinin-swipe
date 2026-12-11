@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joinin · Mídia paga: plano de execução</title>
+<meta name="claude:search" content="Apresentação em HTML com o plano de execução de mídia paga da Joinin: benchmark aplicado, problemas e soluções, arquitetura de campanhas, swipe file, roteiros de criativos, protótipos funcionais de páginas e testes. Navega como slides com setas, tela cheia e notas do apresentador; os protótipos abrem ao vivo dentro da apresentação.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
+<style>
+html,body{margin:0;height:100%;background:#0A1322;overflow:hidden;font-family:Inter,Arial,sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center}
+#stage>section{position:absolute;inset:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+#stage>section.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+#stage>section:not(.on) *{animation:none!important}
+iframe.emb{position:absolute;border:0;background:transparent}
+img{display:block}
+:root{--dark:#13233A;--light:#F6F4EF;--light2:#ECE7DC;--accent:#E8692C;--accent-ink:#B4461A;--accent-soft:#F29A5C;--teal:#1E6F68;--body:#46526A;--body-dark:#C3CEDD;--line:#D8D1C3}
+section{padding:128px;background:var(--light);color:var(--dark);font-family:'Inter',Arial,sans-serif;display:flex;flex-direction:column;gap:40px}
+section.alt{background:var(--light2)}
+section.dark{background:var(--dark);color:var(--light)}
+section.accent{background:var(--accent);color:var(--dark)}
+section.center{justify-content:center}
+h1{font-family:'Space Grotesk',Arial,sans-serif;font-size:112px;line-height:1.02;font-weight:700;margin:0;letter-spacing:-0.02em}
+h2{font-family:'Space Grotesk',Arial,sans-serif;font-size:64px;line-height:1.08;font-weight:700;margin:0;letter-spacing:-0.01em}
+h3{font-family:'Space Grotesk',Arial,sans-serif;font-size:36px;line-height:1.15;font-weight:600;margin:0}
+p{font-size:28px;line-height:1.4;margin:0;color:var(--body)}
+.dark p{color:var(--body-dark)}
+.accent p{color:var(--dark)}
+.small{font-size:24px;line-height:1.4}
+.eyebrow{font-size:24px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent-ink)}
+.dark .eyebrow{color:var(--accent-soft)}
+.accent .eyebrow{color:var(--dark)}
+.head{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:32px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:24px}
+.card{background:#FDFCF9;border:2px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px;flex:1}
+.alt .card{background:#F8F6F1}
+.dark .card{background:#1B3150;border-color:#2C4669}
+.card.hl{background:var(--dark);border-color:var(--dark)}
+.card.hl h3,.card.hl .num{color:var(--light)}
+.card.hl p{color:var(--body-dark)}
+.card.tight{padding:24px;gap:10px}
+.num{font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;font-weight:700;line-height:1;color:var(--dark)}
+.dark .num{color:var(--light)}
+.num.or{color:var(--accent-ink)}
+.dark .num.or{color:var(--accent-soft)}
+.mega{font-family:'Space Grotesk',Arial,sans-serif;font-size:112px;font-weight:700;line-height:1;color:var(--accent-ink)}
+.tag{font-size:24px;font-weight:600;color:var(--teal)}
+.bold{font-weight:600;color:var(--dark)}
+.dark .bold{color:var(--light)}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{text-align:left;font-size:24px;font-weight:600;padding:12px 16px;border-bottom:3px solid var(--dark);color:var(--dark)}
+.tbl td{font-size:24px;line-height:1.35;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--dark);vertical-align:top}
+.tbl tr.total td{font-weight:600;border-top:3px solid var(--dark);border-bottom:none}
+.bars{display:flex;flex-direction:column;gap:16px}
+.bar-row{display:flex;align-items:center;gap:24px}
+.bar-label{width:440px;flex:none;font-size:24px;font-weight:600;color:var(--dark)}
+.bar{height:48px;flex:none;border-radius:6px;background:var(--dark);transform-origin:left center;animation:grow .8s cubic-bezier(.2,.7,.2,1) both}
+.bar.good{background:var(--teal)}
+.bar.bad{background:#9AA3B2}
+.bar-val{flex:1;font-size:24px;color:var(--body)}
+.list{display:flex;flex-direction:column;gap:20px}
+.item{display:flex;gap:28px;align-items:baseline}
+.item .n{font-family:'Space Grotesk',Arial,sans-serif;font-size:36px;font-weight:700;color:var(--accent-ink);width:56px;flex:none}
+.phone{width:420px;height:640px;border:3px solid var(--dark);border-radius:48px;background:#FDFCF9;padding:40px 28px;display:flex;flex-direction:column;gap:16px;flex:none}
+.opt{border:2px solid var(--dark);border-radius:12px;padding:12px 16px;font-size:24px;color:var(--dark);font-weight:600}
+.opt.sel{background:var(--dark);color:var(--light)}
+.prog{height:12px;border-radius:6px;background:var(--line)}
+.prog div{height:12px;width:28%;border-radius:6px;background:var(--accent)}
+.col{display:flex;flex-direction:column;gap:14px;flex:1}
+.step{border-left:6px solid var(--accent);padding:8px 0 8px 20px}
+.rise{animation:rise .6s ease both}
+.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.48s}.d5{animation-delay:.6s}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+.shot{border-radius:14px;border:2px solid var(--line);background:#FDFCF9;object-fit:contain;flex:none}
+.dark .shot{border-color:#2C4669}
+.cap{font-size:24px;line-height:1.35;color:var(--body)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{font-size:24px;padding:10px 20px;border-radius:999px;background:var(--light2);color:var(--dark);font-weight:600;margin:0}
+.alt .chip{background:#FDFCF9}
+.dark .chip{background:#1B3150;color:var(--light)}
+.link{font-size:24px;font-weight:600;color:var(--teal)}
+.dark .link{color:#7FE3D8}
+.seg{box-sizing:border-box;height:72px;display:flex;align-items:center;padding:0 14px;font-size:24px;font-weight:600;color:#F6F4EF;flex:none;transform-origin:left center;animation:grow .7s cubic-bezier(.2,.7,.2,1) both}
+.seg.l{color:var(--dark)}
+.planbar{display:flex;gap:4px;width:1100px}
+.prob{display:grid;grid-template-columns:420px 1fr 1fr;gap:28px;align-items:stretch}
+.pbox{border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.pbox.p{background:#FBE9DF}.pbox.s{background:#E3F1EE}.pbox.c{background:#FDFCF9;border:2px solid var(--line)}
+.pbox .k{font-size:24px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-ink)}
+.pbox.s .k{color:var(--teal)}.pbox.c .k{color:var(--body)}
+.meta-row{display:flex;gap:16px;flex-wrap:wrap}
+.frame{background:#FDFCF9;border:2px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.frame .t{font-family:'Space Grotesk',Arial,sans-serif;font-size:28px;font-weight:700;color:var(--accent-ink)}
+.frame .v{font-size:24px;line-height:1.35;color:var(--body)}
+.frame .f{font-size:24px;line-height:1.35;font-weight:600;color:var(--dark)}
+.phone9{background:var(--dark);border-radius:28px;padding:26px 22px;display:flex;flex-direction:column;gap:10px;justify-content:flex-end;height:300px}
+.phone9 p{color:#F6F4EF;font-size:24px;line-height:1.25;font-weight:600}
+.phone9 .sm{font-size:24px;font-weight:400;color:#BFD8D5}
+.flow{display:grid;grid-template-columns:260px 1fr 1fr 1fr 1fr;gap:0}
+.flow div{padding:14px 16px;font-size:24px;line-height:1.3;border-bottom:1px solid var(--line);color:var(--dark)}
+.flow .h{font-weight:600;color:var(--body);border-bottom:3px solid var(--dark)}
+.flow .c0{font-weight:700}
+
+#ui{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:8px 14px;background:linear-gradient(transparent,rgba(5,12,22,.85));color:#DDE6EE;font-size:14px;opacity:0;transition:opacity .25s;z-index:5}
+body:hover #ui,#ui:focus-within{opacity:1}
+#ui button{background:#1B3150;color:#fff;border:0;border-radius:8px;padding:8px 12px;cursor:pointer;font:inherit}
+#ui .sp{flex:1}#prog{position:fixed;left:0;top:0;height:4px;background:#E8692C;transition:width .3s;z-index:6}
+#notes{position:fixed;right:16px;bottom:60px;width:420px;max-height:45vh;overflow:auto;background:#F6F4EF;color:#13233A;border-radius:12px;padding:16px;font-size:15px;line-height:1.5;box-shadow:0 10px 40px rgba(0,0,0,.4);display:none;z-index:7}
+#ov{position:fixed;inset:0;background:rgba(6,14,24,.92);display:none;z-index:10;flex-direction:column}
+#ov.on{display:flex}#ov .b{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;color:#fff;font-size:15px}
+#ov iframe{flex:1;border:0;margin:0 16px 16px;border-radius:12px;background:#EEF3F2}
+#ov button{background:#E8692C;color:#13233A;border:0;border-radius:8px;padding:8px 14px;font-weight:700;cursor:pointer}
+#grid{position:fixed;inset:0;background:#0A1322;z-index:9;display:none;overflow:auto;padding:24px;gap:16px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+#grid.on{display:grid}#grid div{background:#1B3150;color:#fff;border-radius:10px;padding:12px;cursor:pointer;font-size:14px}#grid div b{color:#F29A5C;margin-right:6px}
+</style></head><body>
+<div id="prog"></div>
+<div id="stage">
+<section id="cover" class="dark center" lang="pt-BR" data-transition="fade">
+<p class="eyebrow rise">Joinin · Mídia paga · Plano de execução</p>
+<h1 class="rise d1" style="width:1500px">O como</h1>
+<p class="rise d2" style="width:1300px;font-size:36px">Benchmark aplicado, problema → solução, arquitetura de campanhas, swipe file, roteiros, páginas e testes para os próximos 60 dias.</p>
+
+</section>
+<section id="plano" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">O plano em uma tela</p><h2>Cinco frentes, quatro fases</h2></div>
+<div class="grid4">
+<div class="card tight rise"><p class="tag">Dias 1–10</p><h3>Consertar a base</h3><p class="small">Connect rate, formulário visível, agenda voltando às plataformas, porte no contato, ações locais como secundárias.</p></div>
+<div class="card tight rise d1"><p class="tag">Dias 11–20</p><h3>Páginas e ofertas leves</h3><p class="small">Nova página de demo, calculadora, kit e quiz no ar; anúncio e página com o mesmo gancho.</p></div>
+<div class="card tight rise d2"><p class="tag">Dias 21–30</p><h3>Escalar o que funciona</h3><p class="small">Google por módulo, LinkedIn ABM em 1 campanha, retargeting por janela.</p></div>
+<div class="card tight hl rise d3"><p class="tag" style="color:#F29A5C">Dias 31–60</p><h3>Testar e decidir</h3><p class="small">Rodadas de ângulo, formato e oferta; página nova × atual no Google; corte pelo custo por agenda.</p></div>
+</div>
+<div class="chips"><p class="chip">1 · Rastreio e CRM</p><p class="chip">2 · Páginas</p><p class="chip">3 · Criativos</p><p class="chip">4 · Estrutura de campanhas</p><p class="chip">5 · Testes</p></div>
+
+</section>
+<section id="div-bench" class="dark center" lang="pt-BR" data-transition="fade">
+<p class="eyebrow">Benchmark</p>
+<h1 style="width:1560px">O que os concorrentes fazem bem, e o que vamos copiar.</h1>
+</section>
+<section lang="pt-BR" id="benchmark" data-transition="fade">
+<div class="head"><p class="eyebrow">Benchmarking</p><h2>Três grupos de concorrentes e um espaço livre</h2></div>
+<div class="grid4">
+<div class="card rise"><h3>App do colaborador</h3><p class="tag">Humand · Dialog · Beehome</p><p class="small">Vendem com adesão: Magalu 93% ativos, Qualicorp 95%. Linha de frente de varejo e serviços.</p></div>
+<div class="card rise d1"><h3>Suítes de RH e folha</h3><p class="tag">Senior · Buk · Flash</p><p class="small">Folha, ponto e benefícios; o app é um extra. A Senior é a folha de 34 negócios da Joinin.</p></div>
+<div class="card rise d2"><h3>Ponto barato</h3><p class="tag">Genyo · Oitchau · Jibble</p><p class="small">Ponto a partir de R$ 3,75 e teste grátis para empresas pequenas. O PMax gastou nesses termos.</p></div>
+<div class="card hl rise d3"><h3>Joinin</h3><p class="tag" style="color:#F29A5C">O espaço livre</p><p class="small">RH digital transacional e comunicação no app do chão de fábrica, ligados à folha que o cliente já usa. WEG, Tramontina, 120+ indústrias.</p></div>
+</div>
+<p class="small">Contagem de anúncios ativos (Meta, 09/12): Senior ~47, Buk ~25, Genyo ~16. Humand anuncia IA, demo via formulário instantâneo e lives com parceiros.</p>
+</section>
+<section id="movimentos" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Benchmark → ação</p><h2>Seis coisas para fazer a partir do benchmark</h2></div>
+<div class="grid3">
+<div class="card tight"><h3>Uma página por setor</h3><p class="small">Como LumApps e Staffbase: página de indústria com a dor do chão de fábrica no título.</p></div>
+<div class="card tight"><h3>Prova casada com a dor</h3><p class="small">Como Humand e Dialog usam cases: Altona no holerite, Döhler no clima, Hennings no EPI, Tramontina na escala.</p></div>
+<div class="card tight"><h3>Porta leve antes da demo</h3><p class="small">Como Senior (demo interativa) e Flash (teste grátis): calculadora, tour de 3 min e demo de 30 min.</p></div>
+<div class="card tight"><h3>“Sem trocar de sistema”</h3><p class="small">Contra a Senior e o Wiipo: “já usa Senior? O app entra em cima da sua folha”.</p></div>
+<div class="card tight"><h3>Fora do ponto barato</h3><p class="small">Negativar Genyo, Oitchau, Jibble; vender ponto + holerite + comunicação juntos.</p></div>
+<div class="card tight"><h3>IA como prova, não promessa</h3><p class="small">Humand e Senior anunciam IA. A Rub.IA entra como detalhe de modernidade.</p></div>
+</div>
+</section>
+<section id="ads-5x2" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Biblioteca de Anúncios · Brasil · “escala 5x2”</p><h2>O mercado vende ferramenta de escala, barata e rápida</h2></div>
+<div class="rise"><img class="shot" src="img-ads-5x2.jpg" alt="Anúncios ativos de Pontotel, Thiago Varejo, Lucas Guias e Escala App sobre a escala 5x2" style="width:1656px;height:478px"></div>
+<div class="chips"><p class="chip">Pontotel: “várias filiais” + data da EC</p><p class="chip">Escala App: tabela antes × depois da lei</p><p class="chip">Lucas Guias: escala pronta por R$ 10,90</p><p class="chip">Thiago Varejo: guia + calculadora</p></div>
+
+</section>
+<section id="ads-joinin" class="alt" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Biblioteca de Anúncios · Joinin hoje</p><h2>A Joinin já fala de comunicar a mudança</h2></div>
+<div class="rise"><img class="shot" src="img-ads-joinin.jpg" alt="Cinco anúncios ativos da Joinin sobre o kit de comunicação da nova escala de 16/12" style="width:1656px;height:478px"></div>
+<div class="chips"><p class="chip">“Avise todos os turnos”</p><p class="chip">“Plano em 4 passos até 16/12”</p><p class="chip">Um comunicado para app, WhatsApp ou papel</p><p class="chip">Roteiro de 5 min para o gestor</p></div>
+
+</section>
+<section id="ads-hum" class="alt" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Biblioteca de Anúncios · Humand Brasil</p><h2>Concorrente direto: IA como promessa, carrossel educativo</h2></div>
+<div class="rise"><img class="shot" src="img-ads-humand.jpg" alt="Carrossel ativo da Humand sobre IA no RH, com um recurso por cartão" style="width:1656px;height:478px"></div>
+<div class="chips"><p class="chip">IA como promessa central</p><p class="chip">Carrossel “deslize para descobrir”</p><p class="chip">Um recurso por cartão</p><p class="chip">Tom educativo, sem preço</p></div>
+</section>
+<section id="ads-conn" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Biblioteca de Anúncios · Connecteam (EUA)</p><h2>Criativos de “deskless”: o operário e o celular</h2></div>
+<div class="rise"><img class="shot" src="img-ads-connecteam.jpg" alt="Anúncios ativos da Connecteam: um app para todas as ferramentas, operário com adesivo de ponto, apps demais, quadro de escala" style="width:1656px;height:478px"></div>
+<div class="chips"><p class="chip">Operário real com o produto na mão</p><p class="chip">“Apps demais” em antes × depois</p><p class="chip">Objeção como pergunta: “Try the app?”</p><p class="chip">Quadro de escala riscado = dor visível</p></div>
+</section>
+<section id="div-prob" class="dark center" lang="pt-BR" data-transition="fade">
+<p class="eyebrow">Problema → solução</p>
+<h1 style="width:1560px">Sete problemas, cada um com o passo a passo para resolver.</h1>
+</section>
+<section id="prob-mapa" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Visão geral</p><h2>O que resolver primeiro</h2></div>
+<table class="tbl">
+<tr><th>#</th><th>Problema</th><th>Solução</th><th>Quando</th></tr>
+<tr><td>1</td><td><b>Metade do clique se perde</b> antes da página</td><td>Posicionamentos manuais + página leve + otimizar por visualização</td><td>Dias 1–5</td></tr>
+<tr><td>2</td><td><b>Página pede 1 h no primeiro toque</b></td><td>Mesmo gancho do anúncio + oferta leve; demo só no quente</td><td>Dias 6–20</td></tr>
+<tr><td>3</td><td><b>Agenda não volta</b> ao Google e ao Meta</td><td>Conversão offline (GCLID e CAPI) com “Agenda marcada”</td><td>Dias 6–10</td></tr>
+<tr><td>4</td><td><b>Contato nasce sem porte</b></td><td>Pergunta obrigatória em todo formulário + fluxo no HubSpot</td><td>Dias 1–10</td></tr>
+<tr><td>5</td><td><b>Google travado</b> depois de 20/11</td><td>Grupo por módulo, lance revisto, negativas semanais</td><td>Dias 1–20</td></tr>
+<tr><td>6</td><td><b>LinkedIn ABM diluído</b></td><td>1 campanha, lista maior, Lead Gen de 4 campos</td><td>Dias 21–30</td></tr>
+<tr><td>7</td><td><b>Retargeting saturado</b></td><td>Janelas por tempo, rotação de criativos, exclusões</td><td>Dias 11–20</td></tr>
+</table>
+</section>
+<section id="p1" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Problema 1</p><h2>Metade do clique se perde antes da página</h2></div>
+<div class="prob">
+<div class="pbox p rise"><p class="k">Problema</p><div class="num or">49,6%</div><p class="small">de connect rate nas páginas do Meta: 1.807 visualizações em 3.640 cliques</p></div>
+<div class="pbox s rise d1"><p class="k">Solução</p><p style="color:#13233A;font-size:28px;line-height:1.35">Comprar só posicionamentos onde a pessoa vê e quer clicar, e entregar uma página que abre rápido no celular.</p></div>
+<div class="pbox c rise d2"><p class="k">Como fazer</p><div class="step"><p class="small">Posicionamentos manuais: Feed, Stories e Reels do Instagram e Facebook. Sem Audience Network.</p></div><div class="step"><p class="small">Otimizar para “visualização da página de destino”, não para clique.</p></div><div class="step"><p class="small">Teste no celular, em 4G: o formulário aparece sem tocar na tela?</p></div><div class="step"><p class="small">Página de campanha sem redirecionamento e sem menu.</p></div></div>
+</div>
+<div class="meta-row"><p class="chip">Dono: tráfego + site</p><p class="chip">Prazo: dias 1–5</p><p class="chip">Pronto quando: connect rate ≥ 75% por 7 dias</p></div>
+</section>
+<section id="p2" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Problema 2</p><h2>A página pede 1 hora no primeiro toque</h2></div>
+<div class="prob">
+<div class="pbox p rise"><p class="k">Problema</p><div class="num or">1 h</div><p class="small">de demo para quem acabou de ver um anúncio pela primeira vez</p></div>
+<div class="pbox s rise d1"><p class="k">Solução</p><p style="color:#13233A;font-size:28px;line-height:1.35">Continuar o gancho do anúncio e oferecer algo leve primeiro: calculadora, vídeo curto ou kit. A demo de 30 min fica para quem já está quente.</p></div>
+<div class="pbox c rise d2"><p class="k">Como fazer</p><div class="step"><p class="small">Título da página igual ao do anúncio.</p></div><div class="step"><p class="small">Oferta leve como CTA principal; demo como secundário.</p></div><div class="step"><p class="small">Formulário de 4 campos na primeira tela.</p></div><div class="step"><p class="small">Obrigado com segundo passo: agenda do SDR ou tour.</p></div></div>
+</div>
+<div class="meta-row"><p class="chip">Dono: tráfego + design</p><p class="chip">Prazo: dias 6–20</p><p class="chip">Pronto quando: conversão da página ≥ 4% no frio e ≥ 10% no quente</p></div>
+</section>
+<section id="p3" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Problema 3</p><h2>As agendas não voltam ao Google e ao Meta</h2></div>
+<div class="prob">
+<div class="pbox p rise"><p class="k">Problema</p><div class="num or">0</div><p class="small">agendas devolvidas às plataformas: os algoritmos aprendem com formulário enviado, não com reunião</p></div>
+<div class="pbox s rise d1"><p class="k">Solução</p><p style="color:#13233A;font-size:28px;line-height:1.35">Mandar “Agenda marcada” e “Ganho” do HubSpot para o Google (conversão offline) e para o Meta (Conversions API).</p></div>
+<div class="pbox c rise d2"><p class="k">Como fazer</p><div class="step"><p class="small">Campo oculto com GCLID e fbclid em todo formulário.</p></div><div class="step"><p class="small">Google: “Agenda marcada” como principal; formulário e ações locais como secundárias.</p></div><div class="step"><p class="small">Meta: evento “Agenda” via CAPI; otimizar por ele só com volume.</p></div><div class="step"><p class="small">Conferir toda segunda se as agendas da semana chegaram.</p></div></div>
+</div>
+<div class="meta-row"><p class="chip">Dono: tráfego + HubSpot</p><p class="chip">Prazo: dias 6–10</p><p class="chip">Pronto quando: as agendas da semana aparecem nas duas plataformas</p></div>
+</section>
+<section id="p4" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Problema 4</p><h2>O contato nasce sem porte</h2></div>
+<div class="prob">
+<div class="pbox p rise"><p class="k">Problema</p><div class="num or">vazio</div><p class="small">o porte só é preenchido no negócio, então a mídia não consegue filtrar nem aprender</p></div>
+<div class="pbox s rise d1"><p class="k">Solução</p><p style="color:#13233A;font-size:28px;line-height:1.35">Perguntar o nº de colaboradores em todo formulário e copiar o valor para o contato no HubSpot.</p></div>
+<div class="pbox c rise d2"><p class="k">Como fazer</p><div class="step"><p class="small">Pergunta obrigatória no site, no Lead Ads do Meta e no LinkedIn.</p></div><div class="step"><p class="small">Propriedade no contato + fluxo que copia para o negócio.</p></div><div class="step"><p class="small">Alerta ao SDR por faixa de porte, com regra editável.</p></div><div class="step"><p class="small">Relatório semanal: % de leads com porte.</p></div></div>
+</div>
+<div class="meta-row"><p class="chip">Dono: HubSpot + tráfego</p><p class="chip">Prazo: dias 1–10</p><p class="chip">Pronto quando: 100% dos leads novos com porte</p></div>
+</section>
+<section id="p5" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Problema 5</p><h2>O Google travou depois de 20/11</h2></div>
+<div class="prob">
+<div class="pbox p rise"><p class="k">Problema</p><div class="num or">0,77</div><p class="small">lead por dia útil depois de 20/11</p></div>
+<div class="pbox s rise d1"><p class="k">Solução</p><p style="color:#13233A;font-size:28px;line-height:1.35">Voltar a uma estrutura por módulo, com anúncio e página do mesmo tema, e revisar o que mudou em 20/11.</p></div>
+<div class="pbox c rise d2"><p class="k">Como fazer</p><div class="step"><p class="small">Ler o histórico de alterações de 20/11 (lance, orçamento, conversões).</p></div><div class="step"><p class="small">Um grupo por módulo: comunicação interna, holerite, ponto, app para funcionários.</p></div><div class="step"><p class="small">Maximizar conversões até a conversão offline estabilizar; depois CPA desejado.</p></div><div class="step"><p class="small">Negativas toda semana pelo relatório de termos.</p></div></div>
+</div>
+<div class="meta-row"><p class="chip">Dono: tráfego</p><p class="chip">Prazo: dias 1–20</p><p class="chip">Pronto quando: ≥ 1,5 lead por dia útil</p></div>
+</section>
+<section id="p6" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Problema 6</p><h2>O LinkedIn ABM ficou diluído</h2></div>
+<div class="prob">
+<div class="pbox p rise"><p class="k">Problema</p><div class="num or">50 contas</div><p class="small">em 4 conjuntos: verba picada demais para aprender</p></div>
+<div class="pbox s rise d1"><p class="k">Solução</p><p style="color:#13233A;font-size:28px;line-height:1.35">Uma campanha, uma lista maior e um formulário que a pessoa consegue enviar.</p></div>
+<div class="pbox c rise d2"><p class="k">Como fazer</p><div class="step"><p class="small">Lista de 300–500 contas em 1 conjunto.</p></div><div class="step"><p class="small">Lead Gen Form de 4 campos pré-preenchidos, sem bloquear e-mail pessoal.</p></div><div class="step"><p class="small">Formatos: anúncio de documento (case/guia) e post de executivo impulsionado.</p></div><div class="step"><p class="small">Insight Tag com “Agenda marcada” vinda do CRM.</p></div></div>
+</div>
+<div class="meta-row"><p class="chip">Dono: tráfego + comercial</p><p class="chip">Prazo: dias 21–30</p><p class="chip">Pronto quando: primeiros formulários enviados e custo por lead lido em 14 dias</p></div>
+</section>
+<section id="p7" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Problema 7</p><h2>O retargeting está saturado</h2></div>
+<div class="prob">
+<div class="pbox p rise"><p class="k">Problema</p><div class="num or">5,04</div><p class="small">de frequência no público de retargeting do Meta</p></div>
+<div class="pbox s rise d1"><p class="k">Solução</p><p style="color:#13233A;font-size:28px;line-height:1.35">Separar quem visitou por tempo e trocar a mensagem a cada janela.</p></div>
+<div class="pbox c rise d2"><p class="k">Como fazer</p><div class="step"><p class="small">0–7 dias: demo de 30 min e página de vídeo.</p></div><div class="step"><p class="small">8–30 dias: case do módulo visitado e calculadora.</p></div><div class="step"><p class="small">31–90 dias: conteúdo e kit.</p></div><div class="step"><p class="small">4 criativos por janela, troca a cada 2 semanas; excluir clientes e quem já agendou.</p></div></div>
+</div>
+<div class="meta-row"><p class="chip">Dono: tráfego</p><p class="chip">Prazo: dias 11–20</p><p class="chip">Pronto quando: frequência abaixo de 3 por semana</p></div>
+</section>
+<section id="div-arq" class="dark center" lang="pt-BR" data-transition="fade">
+<p class="eyebrow">Arquitetura</p>
+<h1 style="width:1560px">Cada canal com seu anúncio, sua página e seu próximo passo.</h1>
+</section>
+<section id="arquitetura" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Mapa de campanhas</p><h2>Canal → anúncio → página → oferta → próximo passo</h2></div><div class="flow"><div class="h">Canal</div><div class="h">Anúncio</div><div class="h">Página</div><div class="h">Oferta</div><div class="h">Próximo passo</div><div class="c0">Google · busca por módulo</div><div class="">Anúncio do módulo (títulos fixos)</div><div class="">Página de demo do módulo</div><div class="">Demo de 30 min</div><div class="">Agenda do SDR na hora</div><div class="c0">Google · holerite e RH digital</div><div class="">Anúncio de custo e economia</div><div class="">Calculadora</div><div class="">Relatório por e-mail</div><div class="">SDR liga com o número</div><div class="c0">Meta · público frio</div><div class="">Vídeo de dor ou chão de fábrica</div><div class="">Calculadora, quiz ou kit (formulário nativo)</div><div class="">Material</div><div class="">Nutrição; SDR pela faixa de porte</div><div class="c0">Meta · retargeting</div><div class="">Case do mesmo módulo e VSL</div><div class="">Página de vídeo ou demo</div><div class="">Demo de 30 min</div><div class="">Agenda</div><div class="c0">LinkedIn · ABM</div><div class="">Documento (case/guia) e post de executivo</div><div class="">Formulário nativo</div><div class="">Material + conversa</div><div class="">SDR e página por conta</div><div class="c0">Eventos de RH</div><div class="">Anúncio geolocalizado</div><div class="">Página do evento</div><div class="">Kit no estande</div><div class="">Conversa no estande</div><div class="c0">Negócios abertos</div><div class="">E-mail e LinkedIn por empresa</div><div class="">Página por conta</div><div class="">Proposta</div><div class="">Executivo de contas</div></div>
+</section>
+<section id="div-mod" class="dark center" lang="pt-BR" data-transition="fade">
+<p class="eyebrow">Módulos, dores e ângulos</p>
+<h1 style="width:1560px">Muito além de um case: 12 dores que a Joinin resolve.</h1>
+<p style="width:1300px;font-size:36px">Cada módulo tem uma pessoa que sente a dor, um gancho próprio e um teste.</p>
+</section>
+<section id="mod-dp" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Módulos · rotinas do DP</p><h2>Seis dores que lotam a fila do DP</h2></div><table class="tbl"><tr><th style="width:17%">Módulo</th><th style="width:28%">Dor</th><th style="width:33%">Gancho de anúncio</th><th>Oferta · página</th></tr><tr><td><b>Holerite e informe de rendimentos</b></td><td>Holerite impresso em gráfica e entregue à mão; 2ª via</td><td>“Seu holerite ainda passa pela gráfica?”</td><td>Calculadora de custo</td></tr><tr><td><b>Férias</b></td><td>Recibo em papel; “quantos dias eu tenho?” todo dia</td><td>“Quantas vezes por semana perguntam o saldo de férias?”</td><td>Checklist de férias coletivas</td></tr><tr><td><b>Ponto e REP-P</b></td><td>Fila no relógio, ajustes manuais, espelho em papel</td><td>“Ponto no celular, sem fila na portaria.”</td><td>Demo de ponto + holerite</td></tr><tr><td><b>Escalas</b></td><td>Escala em planilha que quebra; 5x2 a partir de 16/12</td><td>“Sua escala ainda vive numa planilha?”</td><td>Kit Jornada · Joinin Escalas</td></tr><tr><td><b>Portal do gestor</b></td><td>Líder liga no RH para tudo</td><td>“O líder de turno resolve sem ligar para o RH.”</td><td>Demo para gestores</td></tr><tr><td><b>Auxílio educação</b></td><td>Reembolso de bolsa por e-mail e planilha</td><td>“Reembolso de bolsa sem planilha nem e-mail.”</td><td>Página do módulo</td></tr></table>
+
+</section>
+<section id="mod-com" class="alt" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Módulos · comunicação, compliance e segurança</p><h2>Seis dores fora do DP, com outros compradores</h2></div><table class="tbl"><tr><th style="width:17%">Módulo</th><th style="width:28%">Dor</th><th style="width:33%">Gancho de anúncio</th><th>Oferta · página</th></tr><tr><td><b>Comunicação segmentada</b></td><td>Aviso não chega a quem não tem e-mail, em várias unidades</td><td>“Você avisou. Metade do turno não soube.”</td><td>Calculadora do aviso não lido</td></tr><tr><td><b>Tradução por IA</b></td><td>Equipes que falam outras línguas na operação</td><td>“Seu comunicado chega em espanhol e crioulo haitiano?”</td><td>Demo de comunicação</td></tr><tr><td><b>TV Corporativa</b></td><td>Quem não pega o celular no turno não vê nada</td><td>“O refeitório também é canal de comunicação.”</td><td>Página TV + app</td></tr><tr><td><b>Canal de denúncias</b></td><td>Obrigatório para quem tem CIPA; precisa de anonimato</td><td>“Seu canal de denúncias é anônimo de verdade?”</td><td>Checklist Lei 14.457</td></tr><tr><td><b>Pesquisa de clima</b></td><td>NR-1 cobra gestão de riscos psicossociais</td><td>“Como medir riscos psicossociais no chão de fábrica?”</td><td>Modelo de pesquisa NR-1</td></tr><tr><td><b>Gestão de EPI</b></td><td>Ficha de EPI em papel, sem visão entre unidades</td><td>“A ficha de EPI da sua fábrica ainda é de papel?”</td><td>Página EPI para SESMT</td></tr></table>
+
+</section>
+<section id="personas" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Quem compra</p><h2>Cinco pessoas, cinco ganchos diferentes</h2></div>
+<div class="grid3">
+<div class="card tight rise"><p class="tag">DP e folha</p><h3>“Dia 5 de novo e o DP imprimindo holerite?”</h3><p class="small">Holerite, informe, férias, ponto. Mede em horas e reais.</p></div>
+<div class="card tight rise d1"><p class="tag">RH e comunicação</p><h3>“Metade do turno não viu o aviso.”</h3><p class="small">Comunicação segmentada, TV, tradução, clima. Mede em alcance e leitura.</p></div>
+<div class="card tight rise d2"><p class="tag">Segurança do trabalho (SESMT)</p><h3>“A ficha de EPI ainda é de papel?”</h3><p class="small">EPI, treinamentos, avisos de segurança. Mede em auditoria e risco.</p></div>
+<div class="card tight rise d3"><p class="tag">Compliance e jurídico</p><h3>“Seu canal de denúncias é anônimo de verdade?”</h3><p class="small">Canal de denúncias, NR-1, registro de ciência. Mede em risco trabalhista.</p></div>
+<div class="card tight rise d4"><p class="tag">Operações e diretoria</p><h3>“O líder de turno vive no telefone com o RH.”</h3><p class="small">Portal do gestor, escalas, avisos por turno. Mede em produtividade.</p></div>
+<div class="card tight hl rise d5"><p class="tag" style="color:#F29A5C">Na mídia</p><h3>Um público por persona</h3><p class="small">LinkedIn por cargo; Google por termo do módulo; Meta por interesse e semelhantes.</p></div>
+</div>
+</section>
+<section id="gatilhos" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Calendário de ângulos</p><h2>Datas e leis que viram gancho</h2></div>
+<table class="tbl">
+<tr><th>Quando</th><th>Gatilho</th><th>Módulo</th><th>Gancho</th></tr>
+<tr><td><b>Dezembro</b></td><td>5x2 e nova jornada a partir de 16/12</td><td>Escalas + comunicação</td><td>“A escala mudou. Todos os turnos já sabem?”</td></tr>
+<tr><td><b>Dez–jan</b></td><td>Férias coletivas e 13º</td><td>Férias + holerite</td><td>“Férias coletivas sem fila no RH.”</td></tr>
+<tr><td><b>Fevereiro</b></td><td>Entrega do informe de rendimentos</td><td>Holerite e informe</td><td>“O informe de 2027 vai de novo para a gráfica?”</td></tr>
+<tr><td><b>Ano todo</b></td><td>NR-1: riscos psicossociais fiscalizados desde 26/05/2026</td><td>Pesquisa de clima</td><td>“NR-1: dá para medir no chão de fábrica?”</td></tr>
+<tr><td><b>Ano todo</b></td><td>Lei 14.457: canal de denúncias para empresas com CIPA</td><td>Canal de denúncias</td><td>“Anônimo, rastreável e no celular.”</td></tr>
+<tr><td><b>Datas da empresa</b></td><td>SIPAT, PLR, eleição da CIPA</td><td>Comunicação + EPI</td><td>“Sua SIPAT chega a todos os turnos?”</td></tr>
+</table>
+
+</section>
+<section id="provas" class="alt" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Prova social por módulo</p><h2>Cada dor com um cliente diferente</h2></div>
+<div class="grid3">
+<div class="card tight rise"><p class="tag">Altona · fundição</p><h3>Holerite saiu da gráfica</h3><p class="small">Holerite impresso e murais viraram app, com 100% de engajamento.</p></div>
+<div class="card tight rise d1"><p class="tag">Döhler · têxtil</p><h3>Clima e denúncias</h3><p class="small">3,1 mil colaboradores; pesquisa de clima sem terceirizada e canal de denúncias anônimo.</p></div>
+<div class="card tight rise d2"><p class="tag">Hennings · indústria</p><h3>EPI digital</h3><p class="small">Gestão de EPIs, antes analógica, consolidada entre unidades.</p></div>
+<div class="card tight rise d3"><p class="tag">Tramontina</p><h3>Atendimento pelo app</h3><p class="small">10,5 mil usuários ativos e 84,9 mil chamados pelo app.</p></div>
+<div class="card tight rise d4"><p class="tag">WEG</p><h3>Logo de autoridade</h3><p class="small">Cliente citado em todas as matérias; usar como selo, não como case.</p></div>
+<div class="card tight hl rise d5"><p class="tag" style="color:#F29A5C">Regra</p><h3>Prova casada com a dor</h3><p class="small">Anúncio de holerite cita Altona; de clima, Döhler; de EPI, Hennings.</p></div>
+</div>
+
+</section>
+<section id="div-swipe" class="dark center" lang="pt-BR" data-transition="fade">
+<p class="eyebrow">Swipe file</p>
+<h1 style="width:1560px">Páginas e anúncios reais, para copiar com critério.</h1>
+</section>
+<section id="ref-paginas" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Referências de página · fora do Brasil</p><h2>Uma página por setor, prova logo abaixo da dobra</h2></div>
+<div class="row" style="gap:32px">
+<div class="col rise"><img class="shot" src="img-lumapps.jpg" alt="Página da LumApps para indústria: do chão de fábrica ao escritório, com botões de demo e de assistir demo" style="width:808px;height:383px"><p class="cap"><b>LumApps (ex-Beekeeper):</b> “do chão de fábrica ao escritório”. Dois botões: demo e “assistir demo”. Copiar: página de indústria com porta leve.</p></div>
+<div class="col rise d1"><img class="shot" src="img-staffbase.jpg" alt="Página da Staffbase para operações de linha de frente: faça cada turno contar, com botão de demo e logos de clientes" style="width:808px;height:383px"><p class="cap"><b>Staffbase:</b> promessa de uma linha e logos logo abaixo. Copiar: título curto + prova imediata.</p></div>
+</div>
+</section>
+<section id="ref-ofertas" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Referências de oferta</p><h2>Migração e template grátis como porta de entrada</h2></div>
+<div class="row" style="gap:32px">
+<div class="col rise"><img class="shot" src="img-workvivo.jpg" alt="Página da Workvivo em português para quem está saindo do Workplace, com vídeo e faixa de logos" style="width:808px;height:383px"><p class="cap"><b>Workvivo:</b> página contra uma ferramenta que saiu do mercado. Copiar para “saindo do grupo de WhatsApp?”.</p></div>
+<div class="col rise d1"><img class="shot" src="img-connecteam-lp.jpg" alt="Página da Connecteam de modelos de escala grátis, sem menu, com lista de modelos e botão comece grátis" style="width:808px;height:383px"><p class="cap"><b>Connecteam:</b> página sem menu; o template grátis leva direto ao produto. Copiar para o kit de escala.</p></div>
+</div>
+</section>
+<section id="ref-iscas" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Referências de calculadora e calendário</p><h2>Iscas que já trazem o porte da empresa</h2></div>
+<div class="row" style="gap:32px">
+<div class="col rise"><img class="shot" src="img-blink-calc.jpg" alt="Calculadora da Blink que pergunta número de trabalhadores de linha de frente, rotatividade e canal de comunicação atual" style="width:808px;height:383px"><p class="cap"><b>Blink:</b> pergunta nº de trabalhadores e canal atual antes do resultado. A própria calculadora já qualifica o porte.</p></div>
+<div class="col rise d1"><img class="shot" src="img-paycor.jpg" alt="Página da Paycor do calendário de folha de 2027 com contador de mais de 8 mil downloads" style="width:808px;height:383px"><p class="cap"><b>Paycor:</b> calendário 2027 com contador de downloads como prova social. Mesmo formato do Calendário DP da Joinin.</p></div>
+</div>
+</section>
+<section id="div-rot" class="dark center" lang="pt-BR" data-transition="fade">
+<p class="eyebrow">Roteiros</p>
+<h1 style="width:1560px">Roteiros prontos para gravar, desenhar e subir.</h1>
+</section>
+<section id="r-v15" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Roteiro 1 · vídeo 15 s · Meta frio · 9:16</p><h2>“O aviso que não chegou”</h2></div><div class="grid4"><div class="frame rise d0"><p class="t">0–3 s</p><p class="v">Mural lotado de papéis; pessoa de RH olha para a câmera.</p><p class="f">“Você avisou. Metade do turno não ficou sabendo.”</p></div><div class="frame rise d1"><p class="t">3–7 s</p><p class="v">Celular com grupo de WhatsApp de 300 mensagens.</p><p class="f">“Mural, grupo de WhatsApp, e-mail que o operador não tem.”</p></div><div class="frame rise d2"><p class="t">7–11 s</p><p class="v">Tela do app: comunicado por turno e “lido por 94%”.</p><p class="f">“Com a Joinin, o aviso chega no celular de cada turno, e você vê quem leu.”</p></div><div class="frame rise d3"><p class="t">11–15 s</p><p class="v">Logo + botão.</p><p class="f">“Calcule quanto custa o aviso que não chega.”</p></div></div><div class="chips"><p class="chip">Gancho B: “Quantas pessoas do turno leram o último comunicado?”</p><p class="chip">Rosto: pessoa de RH real</p><p class="chip">Leva para: calculadora</p></div>
+</section>
+<section id="r-v20" class="alt" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Roteiro 2 · vídeo 20 s · Meta frio e retargeting · 9:16</p><h2>“Ele não tem e-mail”</h2></div><div class="grid4"><div class="frame rise d0"><p class="t">0–3 s</p><p class="v">Operador de EPI tira o celular do bolso no intervalo.</p><p class="f">“Ele não tem e-mail nem computador.”</p></div><div class="frame rise d1"><p class="t">3–8 s</p><p class="v">Abre o app: holerite, escala da semana.</p><p class="f">“Mas recebe holerite, escala e avisos no celular.”</p></div><div class="frame rise d2"><p class="t">8–14 s</p><p class="v">RH no escritório envia comunicado só para o turno B.</p><p class="f">“O RH fala com cada turno, de qualquer unidade.”</p></div><div class="frame rise d3"><p class="t">14–20 s</p><p class="v">Logos de clientes + botão.</p><p class="f">“Mais de 100 funcionalidades num app só. Veja em 3 minutos.”</p></div></div><div class="chips"><p class="chip">Gravar em cliente, com autorização</p><p class="chip">Versão sem rosto: tela do celular</p><p class="chip">Leva para: página de vídeo</p></div>
+</section>
+<section id="r-carr" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Roteiro 3 · carrossel 5 cartões · Meta e LinkedIn</p><h2>“Grupo de WhatsApp × app oficial”</h2></div><div class="grid4"><div class="frame rise d0"><p class="t">Cartão 1</p><p class="v">Print de grupo com 300 mensagens.</p><p class="f">“O grupo de WhatsApp virou o canal oficial da sua empresa?”</p></div><div class="frame rise d1"><p class="t">Cartões 2–3</p><p class="v">Ícones simples, um problema por cartão.</p><p class="f">“Número pessoal exposto.” · “Ninguém sabe quem leu.”</p></div><div class="frame rise d2"><p class="t">Cartão 4</p><p class="v">Mensagem chegando às 22h.</p><p class="f">“Aviso fora do horário de trabalho.” (validar texto com o jurídico)</p></div><div class="frame rise d3"><p class="t">Cartão 5</p><p class="v">Tela do app + botão.</p><p class="f">“App oficial, por turno, com confirmação. Baixe o checklist.”</p></div></div><div class="chips"><p class="chip">Leva para: comparativo WhatsApp</p><p class="chip">Variação: antes × depois em 2 cartões</p></div>
+</section>
+<section id="r-est" class="alt" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Roteiro 4 · estáticos 4:5 · Meta, LinkedIn e retargeting</p><h2>Prova, integração e 5x2</h2></div><div class="grid4"><div class="frame rise d0"><p class="t">Prova por módulo</p><p class="v">Logo do cliente da mesma dor.</p><p class="f">“Na Altona, o holerite saiu da gráfica e foi para o app.”</p></div><div class="frame rise d1"><p class="t">Integração</p><p class="v">Logos de folha (confirmar lista).</p><p class="f">“Já usa Senior ou TOTVS? O app entra em cima, sem trocar de sistema.”</p></div><div class="frame rise d2"><p class="t">Dor do fechamento</p><p class="v">Pilha de holerites impressos.</p><p class="f">“Dia 5 de novo e o DP ainda imprimindo holerite?”</p></div><div class="frame rise d3"><p class="t">5x2</p><p class="v">Data grande: 16/12.</p><p class="f">“A escala mudou. Todos os turnos já sabem?”</p></div></div><div class="chips"><p class="chip">3 variações de título por peça</p><p class="chip">Sempre o título igual ao da página</p></div>
+</section>
+<section id="r-li" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Roteiro 5 · LinkedIn · anúncio de documento</p><h2>“Como comunicar mudanças na fábrica”: guia em 6 páginas</h2></div><div class="grid4"><div class="frame rise d0"><p class="t">Pág. 1–2</p><p class="v">Capa + o problema: quem não tem e-mail.</p><p class="f">A pessoa lê as 2 primeiras páginas no feed.</p></div><div class="frame rise d1"><p class="t">Pág. 3</p><p class="v">Plano em 4 passos para avisar todos os turnos.</p><p class="f">Conteúdo útil de verdade, sem vender.</p></div><div class="frame rise d2"><p class="t">Pág. 4–5</p><p class="v">Casos curtos: Altona, Döhler e Hennings.</p><p class="f">Prova no meio do material.</p></div><div class="frame rise d3"><p class="t">Pág. 6</p><p class="v">Checklist + modelo de comunicado (bloqueado).</p><p class="f">Formulário nativo de 4 campos libera o resto.</p></div></div><div class="chips"><p class="chip">Rodar só na lista ABM</p><p class="chip">Complemento: post de executivo impulsionado</p></div>
+</section>
+<section id="r-modulos" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Roteiros por módulo · vídeo 15 s ou estático</p><h2>Seis ganchos prontos para produzir</h2></div>
+<div class="grid3">
+<div class="frame"><p class="t">Informe de rendimentos</p><p class="v">Pilha de envelopes na mesa do DP → celular com o informe aberto.</p><p class="f">“Fevereiro chegou. O informe vai de novo para a gráfica?”</p></div>
+<div class="frame"><p class="t">Férias coletivas</p><p class="v">Fila na porta do RH → notificação “seu recibo de férias está pronto”.</p><p class="f">“Férias coletivas sem fila no RH.”</p></div>
+<div class="frame"><p class="t">EPI (SESMT)</p><p class="v">Ficha de papel rasgada → registro de entrega no app, por unidade.</p><p class="f">“A ficha de EPI da sua fábrica ainda é de papel?”</p></div>
+<div class="frame"><p class="t">Canal de denúncias</p><p class="v">Urna de sugestões empoeirada → tela de denúncia anônima no celular.</p><p class="f">“Seu canal de denúncias é anônimo de verdade?”</p></div>
+<div class="frame"><p class="t">Clima e NR-1</p><p class="v">Prancheta de pesquisa → resultado por unidade em gráfico.</p><p class="f">“Pesquisa de clima sem contratar consultoria.”</p></div>
+<div class="frame"><p class="t">Tradução por IA</p><p class="v">Comunicado em português → mesmo aviso aparecendo em espanhol.</p><p class="f">“Um aviso, todas as línguas da sua operação.”</p></div>
+</div>
+</section>
+<section id="r-google" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Roteiro 6 · Google · anúncios responsivos</p><h2>Títulos fixos por grupo (até 30 caracteres)</h2></div>
+<table class="tbl">
+<tr><th>Grupo</th><th>Título 1 (fixo)</th><th>Título 2 (fixo)</th><th>Descrição</th></tr>
+<tr><td><b>Comunicação interna</b></td><td>App de Comunicação Interna</td><td>Chega a Quem Não Tem E-mail</td><td>Comunicados por unidade e turno, com confirmação de leitura. WEG e Tramontina usam.</td></tr>
+<tr><td><b>Holerite digital</b></td><td>Holerite Digital no Celular</td><td>Sem Trocar Sua Folha</td><td>Holerite, ponto e férias no app do colaborador, em cima da folha que você já usa.</td></tr>
+<tr><td><b>App para funcionários</b></td><td>App para Funcionários</td><td>Mais de 100 Funcionalidades</td><td>RH, comunicação e escala em um só app, pensado para quem trabalha na operação.</td></tr>
+<tr><td><b>Ponto</b></td><td>Ponto, Holerite e Avisos</td><td>No Mesmo App, para Indústria</td><td>Mais que ponto: o colaborador recebe holerite, escala e comunicados no celular.</td></tr>
+</table>
+<p class="small">Cada grupo leva para a página do mesmo tema. Os outros títulos variam para o Google testar.</p>
+</section>
+<section id="p-vsl" class="dark" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Protótipo · página de vídeo (VSL)</p><h2>“O aviso foi dado. Por que ninguém sabia?”</h2></div>
+<iframe class="emb" style="position:absolute;left:128px;top:300px;width:1040px;height:600px" srcdoc="&lt;style&gt;
+body{margin:0;font-family:Arial,Helvetica,sans-serif}
+.p{position:relative;width:1040px;height:585px;border-radius:24px;background:#0B2A34;overflow:hidden;color:#fff}
+.s{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 90px;font-size:40px;font-weight:700;line-height:1.25;opacity:0;animation:sc 18s infinite}
+.s:nth-child(2){animation-delay:3s}.s:nth-child(3){animation-delay:6s}.s:nth-child(4){animation-delay:9s;color:#7FE3D8}.s:nth-child(5){animation-delay:12s}.s:nth-child(6){animation-delay:15s}
+@keyframes sc{0%{opacity:0}3%{opacity:1}15%{opacity:1}17%{opacity:0}100%{opacity:0}}
+.bar{position:absolute;left:0;bottom:0;height:12px;background:#12B5A6;animation:pb 18s linear infinite}
+@keyframes pb{from{width:0}to{width:100%}}
+.t{position:absolute;right:24px;top:20px;font-size:24px;color:#9CC}
+.cta{position:absolute;left:50%;bottom:46px;transform:translateX(-50%);background:#12B5A6;color:#06302B;font-size:26px;font-weight:700;padding:16px 34px;border-radius:999px;opacity:0;animation:ct 18s infinite}
+@keyframes ct{0%,49%{opacity:0}52%,100%{opacity:1}}
+&lt;/style&gt;&lt;div class=&quot;p&quot;&gt;
+&lt;div class=&quot;s&quot;&gt;Segunda, 6h. Metade do turno não sabia da nova escala.&lt;/div&gt;
+&lt;div class=&quot;s&quot;&gt;Mural, grupo de WhatsApp, e-mail que o operador não tem.&lt;/div&gt;
+&lt;div class=&quot;s&quot;&gt;Falta, hora extra, retrabalho. E a 5x2 chegando.&lt;/div&gt;
+&lt;div class=&quot;s&quot;&gt;O RH envia por unidade e turno. O gestor vê quem leu.&lt;/div&gt;
+&lt;div class=&quot;s&quot;&gt;Tramontina: 93% de adesão.&lt;/div&gt;
+&lt;div class=&quot;s&quot;&gt;Funciona em cima da sua folha. Vamos conversar?&lt;/div&gt;
+&lt;div class=&quot;t&quot;&gt;prévia · 3:40&lt;/div&gt;&lt;div class=&quot;bar&quot;&gt;&lt;/div&gt;&lt;div class=&quot;cta&quot;&gt;Quero ver na minha empresa&lt;/div&gt;
+&lt;/div&gt;"></iframe>
+<div style="position:absolute;left:1220px;top:300px;width:572px;display:flex;flex-direction:column;gap:24px">
+<div class="step"><p class="small"><span class="bold">6 cenas em 3:40:</span> gancho, dor, custo, solução, prova, convite.</p></div>
+<div class="step"><p class="small"><span class="bold">O botão aparece aos 1:30,</span> quando o vídeo mostra a solução.</p></div>
+<div class="step"><p class="small"><span class="bold">Produção simples:</span> tela do app, narração e imagens de clientes.</p></div>
+<p><a class="link" href="#" data-proto="vsl">Abrir e testar →</a></p>
+</div>
+
+</section>
+<section id="div-proto" class="dark center" lang="pt-BR" data-transition="fade">
+<p class="eyebrow">Páginas</p>
+<h1 style="width:1560px">Sete páginas prontas para clicar e testar.</h1>
+<p style="width:1300px;font-size:36px">Cada uma funciona de verdade. <a class="link" href="#" data-proto="calculadora">Abrir os protótipos →</a></p>
+</section>
+<section id="formatos" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Os sete protótipos</p><h2>Escolha o que testar primeiro</h2></div><div class="grid4" style="gap:20px"><div class="card tight"><p class="bold">Calculadora</p><p class="small">Dor em R$ e horas; qualifica pelo porte</p><p><a class="link" href="#" data-proto="calculadora">Abrir →</a></p></div><div class="card tight"><p class="bold">Quiz 5x2</p><p class="small">Diagnóstico de um toque, com porte e setor</p><p><a class="link" href="#" data-proto="quiz">Abrir →</a></p></div><div class="card tight"><p class="bold">Página por conta</p><p class="small">Uma página por negócio aberto</p><p><a class="link" href="#" data-proto="abm">Abrir →</a></p></div><div class="card tight"><p class="bold">Página de demo</p><p class="small">Formulário na primeira tela, título A/B</p><p><a class="link" href="#" data-proto="demo">Abrir →</a></p></div><div class="card tight"><p class="bold">Advertorial</p><p class="small">Case Tramontina como matéria</p><p><a class="link" href="#" data-proto="advertorial">Abrir →</a></p></div><div class="card tight"><p class="bold">Vídeo (VSL)</p><p class="small">Botão aparece na solução</p><p><a class="link" href="#" data-proto="vsl">Abrir →</a></p></div><div class="card tight"><p class="bold">WhatsApp × app</p><p class="small">Contra o concorrente real</p><p><a class="link" href="#" data-proto="whatsapp">Abrir →</a></p></div><div class="card tight hl"><p class="bold" style="color:#F6F4EF">Roteamento ajustável</p><p class="small">Mude porte e setor no topo e veja para onde o lead vai.</p></div></div>
+</section>
+<section id="p-calc" lang="pt-BR" data-transition="fade">
+<div class="row" style="gap:48px;align-items:center;flex:1">
+<div class="rise"><img class="shot" src="img-proto-calc.jpg" alt="Protótipo da calculadora com custo anual de 131 mil reais, barras por tipo de custo e formulário com roteamento para o SDR" style="width:1092px;height:805px"></div>
+<div class="col" style="gap:22px">
+<p class="eyebrow">Protótipo · calculadora</p><h2>Quanto custa o papel e o aviso que não chega</h2><div class="step"><p class="small"><span class="bold">Mostra o número sem pedir nada.</span> O detalhe pede e-mail, setor e cargo.</p></div><div class="step"><p class="small"><span class="bold">Roteia sozinha:</span> quem passa na regra de porte vai ao SDR; o resto, para nutrição.</p></div><div class="step"><p class="small"><span class="bold">Testar contra</span> a página de demo no Google de holerite e RH digital.</p></div>
+<p><a class="link" href="#" data-proto="calculadora">Abrir o protótipo e testar →</a></p>
+</div></div>
+</section>
+<section id="p-quiz" class="alt" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Protótipo · quiz de diagnóstico</p><h2>“Sua empresa está pronta para a 5x2?”</h2></div>
+<div class="row" style="gap:32px">
+<div class="col rise"><img class="shot" src="img-proto-quiz.jpg" alt="Protótipo do quiz com a pergunta sobre setor e quatro opções em botões" style="width:808px;height:383px"><p class="cap"><b>6 perguntas de um toque.</b> Porte e setor entram como perguntas, não como campos.</p></div>
+<div class="col rise d1"><img class="shot" src="img-proto-quizres.jpg" alt="Resultado do quiz: atrasada para 16/12, plano em 4 passos e encaminhamento para o SDR" style="width:808px;height:383px"><p class="cap"><b>Resultado com plano</b> e roteamento: quem passa na regra de porte vê a agenda do SDR; o resto recebe o plano por e-mail.</p></div>
+</div>
+</section>
+<section id="p-abm" lang="pt-BR" data-transition="fade">
+<div class="row" style="gap:48px;align-items:center;flex:1">
+<div class="rise"><img class="shot" src="img-proto-abm.jpg" alt="Protótipo de página personalizada para a Irani Papel e Embalagem com vídeo do executivo, proposta, implantação por semana e caso do mesmo tipo" style="width:993px;height:818px"></div>
+<div class="col" style="gap:22px">
+<p class="eyebrow">Protótipo · página por conta</p><h2>Uma página para cada negócio aberto</h2><div class="step"><p class="small"><span class="bold">Campos editáveis:</span> empresa, setor, porte, unidades e executivo mudam a página toda.</p></div><div class="step"><p class="small"><span class="bold">Uso:</span> follow-up de Balbo, Irani, Eldorado e anúncios para outros decisores.</p></div><div class="step"><p class="small"><span class="bold">Métrica:</span> tempo de ciclo com página × sem página.</p></div>
+<p><a class="link" href="#" data-proto="abm">Abrir o protótipo e testar →</a></p>
+</div></div>
+</section>
+<section id="p-demo" lang="pt-BR" data-transition="fade">
+<div class="row" style="gap:48px;align-items:center;flex:1">
+<div class="col rise" style="flex:none;gap:16px"><img class="shot" src="img-proto-demo.jpg" alt="Protótipo da página de demo com título sobre comunicado para quem não tem e-mail e formulário de 4 campos na primeira tela" style="width:1100px;height:566px"><img class="shot" src="img-proto-demothanks.jpg" alt="Tela de obrigado com horários do SDR para escolher" style="width:1100px;height:211px"></div>
+<div class="col" style="gap:22px">
+<p class="eyebrow">Protótipo · página de demo</p><h2>A /agende-uma-demonstracao refeita</h2>
+<div class="step"><p class="small"><span class="bold">Formulário na primeira tela,</span> 4 campos, título A/B.</p></div>
+<div class="step"><p class="small"><span class="bold">“30 minutos, com o seu caso”</span> no lugar de “Duração: 1h”.</p></div>
+<div class="step"><p class="small"><span class="bold">Obrigado com horários</span> para quem passa na regra de porte.</p></div>
+<p><a class="link" href="#" data-proto="demo">Abrir e testar →</a></p>
+</div></div>
+</section>
+<section id="p-conteudo" class="alt" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Protótipos · advertorial e comparativo</p><h2>Formatos para público frio, sem cara de anúncio</h2></div>
+<div class="row" style="gap:32px">
+<div class="col rise"><img class="shot" src="img-proto-advertorial.jpg" alt="Protótipo de advertorial: como a Tramontina fez o comunicado do RH chegar a 10 mil colaboradores" style="width:808px;height:383px"><p class="cap"><b>Advertorial Tramontina:</b> matéria patrocinada com CTA no meio e no fim. Depende de autorização.</p></div>
+<div class="col rise d1"><img class="shot" src="img-proto-whatsapp.jpg" alt="Protótipo de comparativo entre grupo de WhatsApp e app oficial" style="width:808px;height:383px"><p class="cap"><b>WhatsApp × app oficial:</b> ataca o “concorrente real”, com checklist como isca leve.</p></div>
+</div>
+</section>
+<section id="div-testes" class="dark center" lang="pt-BR" data-transition="fade">
+<p class="eyebrow">Testes</p>
+<h1 style="width:1560px">Uma coisa por vez, decidida por custo por agenda.</h1>
+</section>
+<section id="t-cal" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Calendário de testes</p><h2>O que testar em cada semana</h2></div>
+<div class="grid4">
+<div class="card tight rise"><p class="tag">Semanas 1–2</p><h3>Sem teste criativo</h3><p class="small">Só a base: connect rate, formulário visível, conversão offline, porte. Sem isso, nenhum teste é confiável.</p></div>
+<div class="card tight rise d1"><p class="tag">Rodada 1 · 06 a 19/01</p><h3>Ângulos</h3><p class="small">4 ângulos (dor, chão de fábrica, prova, 5x2) sobre a mesma oferta. R$ 40/dia por conjunto, ~R$ 2.200.</p></div>
+<div class="card tight rise d2"><p class="tag">Rodada 2 · 20/01 a 02/02</p><h3>Formatos e ganchos</h3><p class="small">Os 2 melhores ângulos em vídeo, estático e carrossel, com 2 ganchos cada.</p></div>
+<div class="card tight hl rise d3"><p class="tag" style="color:#F29A5C">Rodada 3 · fevereiro</p><h3>Ofertas</h3><p class="small">Calculadora × quiz × kit × demo, com o ângulo vencedor fixo.</p></div>
+</div>
+<div class="card" style="flex:none"><p><span class="bold">Em paralelo, no Google:</span> página nova × atual, metade do tráfego para cada, decisão depois de 300 visitas por versão.</p></div>
+</section>
+<section id="t-hip" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Hipóteses</p><h2>O que cada teste precisa provar</h2></div>
+<table class="tbl">
+<tr><th>Teste</th><th>Hipótese</th><th>Métrica</th><th>Decide quando</th></tr>
+<tr><td><b>Posicionamentos</b></td><td>Sem Audience Network, o connect rate passa de 75%</td><td>Visualizações ÷ cliques</td><td>7 dias</td></tr>
+<tr><td><b>Página de demo nova</b></td><td>Formulário na primeira tela e “30 min” convertem 2× a atual</td><td>Conversão da página</td><td>300 visitas por versão</td></tr>
+<tr><td><b>Calculadora</b></td><td>Número em R$ traz mais agenda que pedir demo direto</td><td>Custo por agenda</td><td>15 leads com porte</td></tr>
+<tr><td><b>Ângulos</b></td><td>Chão de fábrica gera lead mais caro, mas agenda mais barata</td><td>Custo por agenda</td><td>Fim da rodada</td></tr>
+<tr><td><b>LinkedIn documento</b></td><td>Material lido no feed converte mais que pedir demo</td><td>Formulários enviados</td><td>14 dias</td></tr>
+</table>
+</section>
+<section id="t-modulos" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Teste de módulos</p><h2>Qual dor puxa mais agenda?</h2></div>
+<div class="row" style="gap:40px">
+<div class="col" style="gap:20px">
+<div class="step"><p><span class="bold">Google:</span> grupos novos por módulo (informe de rendimentos, férias, canal de denúncias, pesquisa de clima, gestão de EPI), cada um com página própria.</p></div>
+<div class="step"><p><span class="bold">Meta:</span> 6 conjuntos, um por módulo, mesmo formato (estático + vídeo de 15 s), R$ 30/dia cada por 14 dias.</p></div>
+<div class="step"><p><span class="bold">LinkedIn:</span> um anúncio por persona (DP, comunicação, SESMT, compliance) na mesma lista.</p></div>
+</div>
+<div class="col" style="gap:20px">
+<div class="card"><p class="tag">Métrica</p><p>Custo por agenda por módulo, mais o porte informado no formulário.</p></div>
+<div class="card"><p class="tag">Decisão</p><p>Os 2 módulos com menor custo por agenda ganham página definitiva, roteiros completos e verba de escala.</p></div>
+</div></div>
+
+</section>
+<section id="t-painel" class="alt" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Como acompanhar</p><h2>Painel de segunda-feira: seis números</h2></div>
+<div class="grid3">
+<div class="card tight"><div class="num">≥ 75%</div><p class="small">Connect rate (Meta)</p></div>
+<div class="card tight"><div class="num">≥ 4%</div><p class="small">Conversão das páginas de tráfego frio</p></div>
+<div class="card tight"><div class="num">100%</div><p class="small">Leads com porte informado</p></div>
+<div class="card tight"><div class="num">↑</div><p class="small">Agendas por semana, por canal</p></div>
+<div class="card tight"><div class="num">↓</div><p class="small">Custo por agenda, por campanha</p></div>
+<div class="card tight"><div class="num">100%</div><p class="small">Agendas devolvidas ao Google e ao Meta</p></div>
+</div>
+<p class="small"><b>Nomenclatura:</b> utm_content = angulo_formato_gancho (ex.: chaofabrica_video_a), igual ao nome do anúncio e gravado no contato.</p>
+</section>
+<section id="div-exec" class="dark center" lang="pt-BR" data-transition="fade">
+<p class="eyebrow">Execução</p>
+<h1 style="width:1560px">Quem faz o quê nas próximas duas semanas.</h1>
+</section>
+<section id="checklist" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Próximas duas semanas</p><h2>Checklist por responsável</h2></div>
+<div class="grid3">
+<div class="card tight"><p class="tag">Tráfego</p><p class="small">Posicionamentos manuais · otimizar por visualização · grupos por módulo no Google · negativas · ações locais secundárias · janelas de retargeting</p></div>
+<div class="card tight"><p class="tag">Site</p><p class="small">Formulário visível sem toque · páginas de campanha sem menu · nova página de demo · calculadora publicada</p></div>
+<div class="card tight"><p class="tag">HubSpot</p><p class="small">GCLID e fbclid nos formulários · porte no contato · “Agenda marcada” para Google e Meta · alerta ao SDR</p></div>
+<div class="card tight"><p class="tag">Criativos</p><p class="small">Roteiros 1 e 4 produzidos · carrossel WhatsApp · Google com títulos fixos</p></div>
+<div class="card tight"><p class="tag">Comercial</p><p class="small">Contato com lead novo em até 15 min · registrar agenda no HubSpot · lista de contas para o LinkedIn</p></div>
+<div class="card tight hl"><p class="tag" style="color:#F29A5C">Revisão</p><p class="small">Toda segunda, 30 min, com o painel de seis números.</p></div>
+</div>
+</section>
+<section id="preciso" class="accent" lang="pt-BR" data-transition="fade">
+<div class="head"><p class="eyebrow">Para começar</p><h2>O que preciso de vocês</h2></div>
+<div class="grid2">
+<p><b>1. Acesso ao WordPress e ao HubSpot</b> para os ajustes de formulário, campos e conversões.</p>
+<p><b>2. Autorização da Tramontina</b> para números, case e depoimento.</p>
+<p><b>3. Duas gravações:</b> uma pessoa de RH (roteiro 1) e um operador em cliente (roteiro 2).</p>
+<p><b>4. Lista de integrações de folha</b> confirmada para anúncios e páginas.</p>
+<p><b>5. Revisão jurídica</b> do texto do comparativo WhatsApp.</p>
+<p><b>6. Lista de contas</b> para o LinkedIn.</p>
+</div>
+</section>
+<section id="fechamento" class="dark center" lang="pt-BR" data-transition="fade">
+<p class="eyebrow">Próximo passo</p>
+<h1 style="width:1560px">Base consertada em 10 dias. Páginas e criativos novos no ar em 20.</h1>
+<p style="width:1400px">Protótipos: <a class="link" href="#" data-proto="calculadora">abrir e testar</a>.</p>
+</section>
+</div>
+<div id="ui"><button id="bp" aria-label="Slide anterior">←</button><button id="bn" aria-label="Próximo slide">→</button><span id="cnt"></span><span class="sp"></span><span>← → navegar · F tela cheia · N notas · G índice · P protótipos</span><button id="bg">Índice</button><button id="bnotes">Notas</button><button id="bfs">Tela cheia</button></div>
+<div id="notes"></div>
+<div id="grid"></div>
+<div id="ov" role="dialog" aria-label="Protótipo ao vivo"><div class="b"><span>Protótipo ao vivo · use normalmente, depois feche (Esc)</span><button id="ovx">Fechar</button></div><iframe id="ovf" title="Protótipo"></iframe></div>
+<script>
+{
+const protoURL=h=>'prototipos.html#'+h;
+const S=[...document.querySelectorAll('#stage>section')],NOTES=["Complementa a apresentação de diagnóstico de 90 dias: aqui não repetimos números, só o que será feito e como.", "As fases seguem o roadmap de 30 dias da apresentação de diagnóstico e estendem até 60 dias.", "", "", "", "Cerca de 3,4 mil anúncios ativos no Brasil com o termo. Captura da Biblioteca de Anúncios da Meta em 10/12/2026.", "Bom criativo e bom ângulo. Ângulo e criativo certos; o ajuste é na captura: o formulário precisa perguntar o porte.", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "Fontes dos módulos e casos: ficha do app Joinin na App Store (holerite, férias, ponto, REP-P, TV Corporativa, auxílio educação, calendário corporativo, portal do gestor); Baguete sobre Tramontina (10,5 mil usuários ativos, 84,9 mil chamados, +100 funcionalidades, tradução por IA), Altona (holerite saía da gráfica; 100% de engajamento) e Hennings (EPIs); IT Section e Acontecendo Aqui sobre a Döhler (3,1 mil colaboradores, canal de denúncias anônimo, pesquisa de clima sem terceirizada). Confirmar com a Joinin o que pode ser citado.", "Tradução por IA e canal de denúncias, pesquisa de clima e EPI são citados em matérias de clientes; a frase sobre crioulo haitiano é uma hipótese de público para testar, não um dado. Fontes dos módulos e casos: ficha do app Joinin na App Store (holerite, férias, ponto, REP-P, TV Corporativa, auxílio educação, calendário corporativo, portal do gestor); Baguete sobre Tramontina (10,5 mil usuários ativos, 84,9 mil chamados, +100 funcionalidades, tradução por IA), Altona (holerite saía da gráfica; 100% de engajamento) e Hennings (EPIs); IT Section e Acontecendo Aqui sobre a Döhler (3,1 mil colaboradores, canal de denúncias anônimo, pesquisa de clima sem terceirizada). Confirmar com a Joinin o que pode ser citado.", "", "NR-1: fiscalização dos riscos psicossociais a partir de 26/05/2026 (MTE, Contábeis, Migalhas). Lei 14.457/22: canal de denúncias com anonimato para empresas com CIPA. Validar textos de compliance com o jurídico antes de anunciar; não prometer conformidade.", "Fontes dos módulos e casos: ficha do app Joinin na App Store (holerite, férias, ponto, REP-P, TV Corporativa, auxílio educação, calendário corporativo, portal do gestor); Baguete sobre Tramontina (10,5 mil usuários ativos, 84,9 mil chamados, +100 funcionalidades, tradução por IA), Altona (holerite saía da gráfica; 100% de engajamento) e Hennings (EPIs); IT Section e Acontecendo Aqui sobre a Döhler (3,1 mil colaboradores, canal de denúncias anônimo, pesquisa de clima sem terceirizada). Confirmar com a Joinin o que pode ser citado.", "", "", "", "", "", "", "", "", "", "", "", "", "A prévia ao lado roda sozinha em 18 segundos no modo apresentação; em PDF aparece como imagem parada.", "", "", "", "", "", "", "", "", "", "", "Canal de denúncias: o PMax já gastou cerca de R$ 2,2 mil em buscas pelo termo, com 1 pedido de demo. Antes era tratado como desperdício; como a Joinin tem o módulo, vale um grupo próprio com página e anúncio específicos e medir de novo.", "", "", "", "", ""];
+let cur=0;const st=document.getElementById('stage');
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`}
+addEventListener('resize',fit);fit();
+function titleOf(s){const h=s.querySelector('h1,h2');return h?h.textContent.trim():s.id}
+function go(n){n=Math.max(0,Math.min(S.length-1,n));S[cur].classList.remove('on');cur=n;const s=S[cur];
+ s.querySelectorAll('.rise,.bar,.seg,.mega').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});
+ s.querySelectorAll('iframe.emb').forEach(f=>{f.srcdoc=f.srcdoc});
+ s.classList.add('on');document.getElementById('cnt').textContent=(cur+1)+' / '+S.length;document.getElementById('prog').style.width=((cur+1)/S.length*100)+'%';
+ document.getElementById('notes').textContent=NOTES[cur]||'Sem notas neste slide.';history.replaceState(null,'','#'+(cur+1))}
+const ov=document.getElementById('ov'),ovf=document.getElementById('ovf');
+function openP(h){ovf.src=protoURL(h||'calculadora');ov.classList.add('on')}
+function closeP(){ov.classList.remove('on');ovf.src='about:blank'}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-proto]');if(a){e.preventDefault();openP(a.dataset.proto)}});
+document.getElementById('ovx').onclick=closeP;
+document.getElementById('bp').onclick=()=>go(cur-1);document.getElementById('bn').onclick=()=>go(cur+1);
+const nt=document.getElementById('notes');document.getElementById('bnotes').onclick=()=>nt.style.display=nt.style.display==='block'?'none':'block';
+function fs(){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(_ ){}}
+document.getElementById('bfs').onclick=fs;
+const gr=document.getElementById('grid');gr.innerHTML=S.map((s,i)=>`<div data-i="${i}"><b>${i+1}</b>${titleOf(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'})[c])}</div>`).join('');
+gr.onclick=e=>{const d=e.target.closest('[data-i]');if(d){go(+d.dataset.i);gr.classList.remove('on')}};
+document.getElementById('bg').onclick=()=>gr.classList.toggle('on');
+addEventListener('keydown',e=>{if(ov.classList.contains('on')){if(e.key==='Escape')closeP();return}
+ if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(cur+1)}
+ else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(cur-1)}
+ else if(e.key==='Home')go(0);else if(e.key==='End')go(S.length-1);
+ else if(e.key==='f'||e.key==='F')fs();else if(e.key==='n'||e.key==='N')document.getElementById('bnotes').click();
+ else if(e.key==='g'||e.key==='G')gr.classList.toggle('on');else if(e.key==='p'||e.key==='P')openP('calculadora');else if(e.key==='Escape')gr.classList.remove('on')});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX);addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1));tx=null});
+addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(!isNaN(n)&&n-1!==cur)go(n-1)});
+const h=parseInt(location.hash.slice(1));go(isNaN(h)?0:h-1);
+}
+</script></body></html>

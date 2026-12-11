@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joinin · Protótipos de páginas</title>
+<meta name="claude:search" content="Protótipos navegáveis de páginas de destino para campanhas de RH digital e comunicação interna: calculadora de custo, quiz de diagnóstico, página por conta, página de demonstração, advertorial, página de vídeo e comparativo. Cada protótipo funciona de verdade e mostra para onde o lead seria encaminhado conforme uma regra de roteamento editável.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE: produto de RH brasileiro, direto, confiante, para avaliação em reunião
+   IDEA: um mostruário de páginas reais, cada uma pronta para clicar e testar
+   PICTURE: cada protótipo é a própria página funcionando, em moldura de navegador
+   COLOUR+TYPE: cores da Joinin (petróleo #0E3B4A, turquesa #12B5A6, menta #E6F6F3) · Figtree
+   LAYOUT: barra de premissas no topo, abas por formato, página ocupando a largura */
+:root{color-scheme:light;--bg:#EEF3F2;--card:#FFFFFF;--ink:#0E2A35;--soft:#4A6470;--pet:#0E3B4A;--tq:#12B5A6;--tq2:#0C8C80;--mint:#E6F6F3;--line:#D4E2E0;--warn:#E8692C}
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}
+button,input,select{font:inherit}
+input,select{font-size:16px;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--tq);outline-offset:1px}
+.btn{min-height:44px;border:0;border-radius:999px;padding:12px 22px;font-weight:700;cursor:pointer;background:var(--tq);color:#06302B}
+.btn.dark{background:var(--pet);color:#fff}.btn.ghost{background:transparent;border:1.5px solid currentColor;color:inherit}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--mint);color:var(--tq2)}
+.note{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--pet);color:#fff;padding:18px max(4vw,16px) 0}
+.top h1{font-size:clamp(24px,3vw,34px)}
+.top p{margin:6px 0 14px;color:#BFE3DE;max-width:70ch}
+.prem{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#0A2E3A;border-radius:14px;padding:12px 14px;margin-bottom:14px;font-size:15px}
+.prem b{color:#7FE3D8}.prem select,.prem input{width:auto;padding:6px 10px;background:#123F4D;color:#fff;border-color:#2B6474}
+.tabs{display:flex;gap:4px;overflow-x:auto}
+.tabs a{flex:none;color:#CFE9E5;text-decoration:none;padding:12px 16px;border-radius:12px 12px 0 0;font-weight:600}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.stage{padding:24px max(4vw,16px) 60px;max-width:1280px;margin:0 auto}
+.frame{background:var(--card);border-radius:16px;box-shadow:0 18px 50px -20px rgba(6,40,50,.35);overflow:hidden}
+.bar{display:flex;gap:8px;align-items:center;padding:10px 14px;background:#E4ECEB;font-size:13px;color:var(--soft)}
+.bar i{width:10px;height:10px;border-radius:50%;background:#C9D6D4;display:inline-block}
+.bar span{margin-left:8px;background:var(--card);padding:3px 12px;border-radius:8px;flex:1;max-width:520px}
+.lp{padding:clamp(20px,4vw,52px)}
+.logo{font-weight:800;font-size:22px;color:var(--pet)}.logo em{font-style:normal;color:var(--tq)}
+.dk .logo{color:#fff}
+
+.why{margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.why div{background:var(--card);border-radius:12px;padding:14px;border:1px solid var(--line);font-size:14px}
+.why b{display:block;margin-bottom:4px}
+</style>
+<header class="top">
+ <h1>Protótipos de páginas para avaliar</h1>
+ <p>Sete páginas que funcionam de verdade. Clique, preencha e veja para onde o lead iria. Os números são ilustrativos; a regra de roteamento abaixo é ajustável.</p>
+ <div class="prem" role="group" aria-label="Regra de roteamento">
+  <span>Regra de roteamento (ajustável):</span>
+  <label>porte mínimo <select id="pMin"><option>100</option><option>200</option><option selected>500</option><option>1000</option></select></label>
+  <label>setor <select id="pSet"><option value="ind" selected>só indústria</option><option value="all">qualquer setor com operação</option></select></label>
+  <span>→ quem passa vai para o <b>SDR</b>; o resto vai para <b>nutrição por e-mail</b>.</span>
+ </div>
+ <nav class="tabs" id="tabs"></nav>
+</header>
+<main class="stage" id="stage"></main>
+
+<template id="t-calculadora">
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+@media(max-width:820px){.calc{grid-template-columns:1fr}}
+.calc h2{font-size:clamp(28px,3.4vw,44px);color:var(--pet)}
+.fld{display:grid;gap:6px;margin:14px 0}.fld label{font-weight:600;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:40px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--pet);color:#fff;border-color:var(--pet)}
+.res{background:var(--pet);color:#fff;border-radius:18px;padding:26px}
+.big{font-size:clamp(40px,6vw,68px);font-weight:800;line-height:1;color:#7FE3D8}
+.rows{display:grid;gap:12px;margin:20px 0}
+.r{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;font-size:14px}
+.r .b{height:14px;border-radius:7px;background:#12B5A6;transition:width .5s}
+.r .v{font-weight:700;white-space:nowrap}
+details{margin-top:12px;font-size:14px}details input{padding:6px 8px;width:110px}
+.prm{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center;margin-top:10px}
+.gate{margin-top:18px;background:var(--mint);color:var(--ink);border-radius:14px;padding:16px;display:grid;gap:10px}
+.route{margin-top:12px;border-radius:12px;padding:14px;font-size:15px}
+.route.sdr{background:#DFF7E9;color:#0B4A2C}.route.nut{background:#FFF1E6;color:#6B3412}
+</style>
+<div class="lp">
+ <div class="logo">join<em>in</em></div>
+ <div class="calc" style="margin-top:20px">
+  <div>
+   <span class="tag">Calculadora · sem cadastro para ver o número</span>
+   <h2 style="margin-top:10px">Quanto custa o holerite em papel e o aviso que não chega?</h2>
+   <p class="note" style="font-size:15px">Responda três coisas. O resultado aparece na hora.</p>
+   <div class="fld"><label for="cCol">Colaboradores: <span id="cColV"></span></label><input id="cCol" type="range" min="50" max="10000" step="50" value="800"></div>
+   <div class="fld"><label for="cUni">Unidades ou fábricas</label><input id="cUni" type="number" min="1" value="4"></div>
+   <div class="fld"><label>Como o RH fala com a operação hoje</label><div class="chips" id="cCan"><button data-v="papel" aria-pressed="true">Mural e papel</button><button data-v="whats" aria-pressed="false">Grupo de WhatsApp</button><button data-v="email" aria-pressed="false">E-mail</button><button data-v="app" aria-pressed="false">App próprio</button></div></div>
+   <details><summary>Ajustar premissas (ilustrativas, validar com o comercial)</summary><div class="prm" id="cPrm"></div></details>
+  </div>
+  <div class="res" aria-live="polite">
+   <div style="font-size:15px;color:#BFE3DE">Custo estimado por ano</div>
+   <div class="big" id="cTot">R$ 0</div>
+   <div style="margin-top:6px;color:#BFE3DE" id="cHrs"></div>
+   <div class="rows" id="cRows"></div>
+   <button class="btn" id="cOpen">Receber o cálculo detalhado e o plano</button>
+   <form class="gate" id="cForm" hidden>
+    <input required type="email" placeholder="E-mail corporativo" aria-label="E-mail corporativo">
+    <select id="cSet" aria-label="Setor"><option value="ind">Indústria</option><option value="var">Varejo</option><option value="srv">Serviços</option><option value="sau">Saúde</option><option value="out">Outro</option></select>
+    <select aria-label="Cargo"><option>RH ou DP</option><option>Comunicação</option><option>Operações</option><option>Diretoria</option><option>Outro</option></select>
+    <button class="btn dark">Enviar</button>
+   </form>
+   <div id="cRoute"></div>
+  </div>
+ </div>
+ <p class="note" style="margin-top:18px">Protótipo. Valores calculados com premissas de exemplo; o nº de colaboradores vem do controle deslizante e alimenta o roteamento.</p>
+</div>
+</template>
+
+<template id="t-quiz">
+<style>
+.qz{max-width:720px;margin:0 auto;text-align:center}
+.qz h2{font-size:clamp(28px,3.6vw,42px);color:var(--pet)}
+.prog{height:10px;background:var(--mint);border-radius:5px;margin:22px 0 8px;overflow:hidden}.prog div{height:100%;background:var(--tq);transition:width .35s}
+.opts{display:grid;gap:10px;margin-top:18px;text-align:left}
+.opts button{min-height:56px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 18px;cursor:pointer;font-weight:600;font-size:17px;transition:transform .15s,border-color .15s}
+.opts button:hover{border-color:var(--tq);transform:translateX(4px)}
+.qres{background:var(--mint);border-radius:18px;padding:24px;text-align:left;margin-top:18px}
+.qres h3{font-size:28px;margin-bottom:8px}
+.step{display:flex;gap:10px;margin:8px 0}.step b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--pet);color:#fff;display:grid;place-items:center;font-size:14px}
+</style>
+<div class="lp"><div class="logo">join<em>in</em></div>
+ <div class="qz" id="qz"></div>
+ <p class="note" style="text-align:center;margin-top:20px">Protótipo. Perguntas de um toque; porte e setor qualificam sem parecer formulário. A captura vem antes do resultado.</p>
+</div>
+</template>
+
+<template id="t-abm">
+<style>
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;background:var(--mint);padding:14px;border-radius:14px;margin-bottom:22px}
+.cfg label{font-size:13px;font-weight:600;display:grid;gap:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.hero h2{font-size:clamp(30px,4vw,50px);color:var(--pet)}
+.vid{aspect-ratio:16/10;border-radius:18px;background:linear-gradient(135deg,#0E3B4A,#12B5A6);color:#fff;display:grid;place-items:center;position:relative;overflow:hidden}
+.vid .pl{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;color:var(--pet);font-size:28px}
+.vid small{position:absolute;left:16px;bottom:14px;font-size:14px}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:28px}
+.blocks>div{border:1px solid var(--line);border-radius:14px;padding:18px}
+.blocks h3{font-size:19px;margin-bottom:6px}
+.tl{display:grid;gap:8px;margin-top:8px}.tl span{font-size:15px;line-height:1.35;padding:2px 0 2px 12px;border-left:4px solid var(--tq);color:var(--soft)}.tl span b{color:var(--ink)}.tl span:nth-child(n+2){border-left-color:#9ADCD4}
+</style>
+<div class="lp">
+ <div class="cfg" role="group" aria-label="Personalizar a página">
+  <label>Empresa <input id="aEmp" value="Irani Papel e Embalagem"></label>
+  <label>Setor <input id="aSet" value="papel e embalagem"></label>
+  <label>Colaboradores <input id="aCol" type="number" value="2300"></label>
+  <label>Unidades <input id="aUni" type="number" value="6"></label>
+  <label>Executivo de contas <input id="aExe" value="Ana, executiva de contas"></label>
+ </div>
+ <div class="logo">join<em>in</em> <span class="note" style="font-weight:500">· página preparada para <b id="aEmp2"></b></span></div>
+ <div class="hero" style="margin-top:18px">
+  <div>
+   <span class="tag">Página por conta · não indexada</span>
+   <h2 style="margin-top:10px" id="aTit"></h2>
+   <p style="font-size:18px;color:var(--soft)" id="aSub"></p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn dark" id="aCta">Falar com a <span id="aExe2"></span></button><button class="btn ghost">Baixar a proposta (PDF)</button></div>
+   <p id="aMsg" class="note" style="margin-top:10px"></p>
+  </div>
+  <div class="vid"><div class="pl">▶</div><small id="aVid"></small></div>
+ </div>
+ <div class="blocks">
+  <div><h3>Proposta resumida</h3><p class="note" style="font-size:15px" id="aProp"></p></div>
+  <div><h3>Implantação</h3><div class="tl"><span><b>Semana 1</b> · integração com a folha</span><span><b>Semana 2</b> · facilitadores por unidade</span><span><b>Semanas 3–4</b> · lançamento por turno</span></div></div>
+  <div><h3>Caso do mesmo tipo</h3><p class="note" style="font-size:15px">Tramontina: 93% de adesão e 10.581 usuários ativos, com rede de facilitadores nas fábricas.</p></div>
+  <div><h3>O que vocês perguntaram</h3><p class="note" style="font-size:15px">Colaborador sem e-mail entra por CPF. Integra com a folha atual. Adesão acompanhada por unidade e turno.</p></div>
+ </div>
+ <p class="note" style="margin-top:18px">Protótipo. Mude os campos verdes e a página inteira se ajusta. Na prática, o SDR gera uma por negócio aberto.</p>
+</div>
+</template>
+
+<template id="t-demo">
+<style>
+.dk{background:linear-gradient(120deg,#0B3442,#0E5B62 55%,#12B5A6);color:#fff}
+.dh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}
+@media(max-width:820px){.dh{grid-template-columns:1fr}}
+.dh h2{font-size:clamp(30px,4vw,50px)}.dh p{color:#CFEDE9;font-size:18px}
+.ab{display:flex;gap:6px;margin-bottom:12px}.ab button{border:1px solid #7FE3D8;background:transparent;color:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-size:13px}.ab button[aria-pressed=true]{background:#7FE3D8;color:#06302B}
+.fm{background:#fff;color:#0E2A35;border-radius:16px;padding:20px;display:grid;gap:10px}
+.fm input,.fm select{background:#fff;color:#0E2A35;border-color:#CFE0DD}
+.lg{display:flex;flex-wrap:wrap;gap:22px;align-items:center;margin-top:22px;font-weight:800;color:#BFE3DE;font-size:18px}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.st div{background:var(--mint);border-radius:14px;padding:16px}.st b{font-size:28px;color:var(--tq2)}
+.faq details{border-bottom:1px solid var(--line);padding:12px 0}.faq summary{cursor:pointer;font-weight:700}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px}
+.slots button{min-height:44px;border:1.5px solid #12B5A6;background:#fff;color:#0E3B4A;border-radius:10px;cursor:pointer;font-weight:700}
+</style>
+<div class="lp dk">
+ <div class="logo">join<em>in</em></div>
+ <div class="dh" style="margin-top:22px">
+  <div>
+   <div class="ab" role="group" aria-label="Versão do título"><button data-v="a" aria-pressed="true">Título A</button><button data-v="b" aria-pressed="false">Título B</button></div>
+   <h2 id="dTit"></h2>
+   <p>App de RH e comunicação para quem não tem e-mail nem computador, em cima da folha que você já usa.</p>
+   <p style="font-weight:700;color:#fff">30 minutos, com o seu caso. Não é uma apresentação genérica.</p>
+   <div class="lg"><span>WEG</span><span>Tramontina</span><span>+120 indústrias</span></div>
+  </div>
+  <form class="fm" id="dForm">
+   <b style="font-size:19px">Agende sua conversa</b>
+   <input required placeholder="Nome" aria-label="Nome"><input required type="email" placeholder="E-mail corporativo" aria-label="E-mail corporativo">
+   <select id="dCol" aria-label="Colaboradores"><option value="80">Até 100 colaboradores</option><option value="300">100 a 499</option><option value="700" selected>500 a 999</option><option value="2000">1.000 ou mais</option></select>
+   <select id="dSet" aria-label="Setor"><option value="ind">Indústria</option><option value="var">Varejo</option><option value="srv">Serviços</option><option value="out">Outro</option></select>
+   <button class="btn">Quero ver no meu caso</button>
+   <span style="font-size:12px;color:#4A6470">Formulário visível na primeira tela, fora do atraso de scripts.</span>
+  </form>
+ </div>
+</div>
+<div class="lp" id="dThanks" hidden style="background:var(--mint)"></div>
+<div class="lp">
+ <div class="st"><div><b>100%</b><br>de engajamento na Altona, que tirou o holerite da gráfica</div><div><b>3,1 mil</b><br>colaboradores da Döhler com clima e canal de denúncias no app</div><div><b>+100</b><br>funcionalidades: holerite, férias, ponto, EPI, TV corporativa</div></div>
+ <div class="faq" style="margin-top:20px">
+  <details><summary>E o colaborador que não tem e-mail?</summary><p>Entra pelo celular com CPF; o RH segmenta por unidade e turno.</p></details>
+  <details><summary>Preciso trocar meu sistema de folha?</summary><p>Não. O app funciona em cima da folha atual (Senior, TOTVS, Domínio, Questor: confirmar lista).</p></details>
+  <details><summary>Quanto tempo leva para implantar?</summary><p>Resposta a confirmar com o comercial.</p></details>
+  <details><summary>Quanto custa?</summary><p>Por faixa de colaboradores; o especialista mostra na conversa.</p></details>
+ </div>
+ <p class="note" style="margin-top:14px">Protótipo do esqueleto B. Teste o formulário com portes diferentes para ver o roteamento.</p>
+</div>
+</template>
+
+<template id="t-advertorial">
+<style>
+.art{max-width:720px;margin:0 auto}
+.art .sp{font-size:13px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:22px}
+.art h2{font-size:clamp(30px,4.4vw,48px);font-weight:800}
+.art .lede{font-size:20px;color:var(--soft);margin:14px 0 22px}
+.art p{font-size:18px;line-height:1.7}
+.hero2{aspect-ratio:16/8;border-radius:14px;background:linear-gradient(160deg,#0E3B4A 0 55%,#12B5A6);display:grid;align-items:end;padding:18px;color:#fff;margin:10px 0 24px}
+.kpi{display:flex;gap:30px;flex-wrap:wrap;margin:22px 0;padding:18px;border-left:5px solid var(--tq);background:var(--mint);border-radius:0 12px 12px 0}
+.kpi b{font-size:40px;color:var(--tq2);display:block;line-height:1}
+.mid{background:var(--pet);color:#fff;border-radius:14px;padding:18px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:26px 0}
+.sticky{position:sticky;bottom:12px;margin-top:24px;background:var(--pet);color:#fff;border-radius:999px;padding:8px 8px 8px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+</style>
+<div class="lp"><article class="art">
+ <div class="sp">Conteúdo patrocinado · Joinin</div>
+ <h2>Como a Tramontina fez o comunicado do RH chegar ao celular de 10 mil colaboradores</h2>
+ <p class="lede">93% de adesão em fábricas onde quase ninguém tem e-mail corporativo.</p>
+ <div class="hero2">Foto da fábrica: aguardando material autorizado</div>
+ <p>Seis da manhã, troca de turno. O aviso de férias coletivas está no mural desde sexta. Metade do turno não viu. O líder repassa no grupo de WhatsApp pessoal e torce para que todo mundo leia.</p>
+ <p>Essa cena se repete em quase toda indústria com operação em turnos: o RH fala, mas não sabe quem ouviu.</p>
+ <div class="kpi"><div><b>93%</b>de adesão</div><div><b>10.581</b>usuários ativos</div></div>
+ <div class="mid"><span>Quer ver como ficaria na sua operação?</span><button class="btn">Conversa de 20 min</button></div>
+ <p>O que mudou foi trocar o mural e os grupos por um canal oficial no celular, com holerite, comunicados e confirmação de leitura, e criar uma rede de facilitadores dentro das fábricas.</p>
+ <p class="note">Texto de exemplo. Números públicos do case; usar só o que a Tramontina autorizar.</p>
+ <div class="sticky"><span>Dá para fazer na sua empresa?</span><button class="btn">Ver em 20 min</button></div>
+</article></div>
+</template>
+
+<template id="t-vsl">
+<style>
+.vs{max-width:900px;margin:0 auto;text-align:center}
+.vs h2{font-size:clamp(28px,4vw,46px);color:var(--pet)}
+.player{margin-top:20px;aspect-ratio:16/9;border-radius:18px;background:#0B2A34;color:#fff;position:relative;overflow:hidden;display:grid;place-items:center}
+.scene{font-size:clamp(20px,3vw,32px);font-weight:700;max-width:80%;transition:opacity .4s}
+.pbar{position:absolute;left:0;right:0;bottom:0;height:8px;background:#21414C}.pbar div{height:100%;width:0;background:var(--tq)}
+.chap{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-top:8px;font-size:12px;color:var(--soft)}
+.chap span{border-top:3px solid var(--line);padding-top:4px}.chap span.on{border-top-color:var(--tq);color:var(--ink);font-weight:700}
+#vCta{margin-top:18px;opacity:0;transform:translateY(10px);transition:all .4s}#vCta.show{opacity:1;transform:none}
+</style>
+<div class="lp"><div class="logo">join<em>in</em></div>
+ <div class="vs">
+  <h2>O aviso foi dado. Por que ninguém sabia?</h2>
+  <div class="player"><div class="scene" id="vScene">▶ Toque para assistir à prévia acelerada</div><div class="pbar"><div id="vBar"></div></div></div>
+  <div class="chap" id="vChap"></div>
+  <button class="btn dark" id="vCta">Quero ver na minha empresa</button>
+  <p class="note" style="margin-top:14px">Protótipo da página de vídeo (3:40). A prévia roda em 18 segundos; o botão aparece no ponto em que o vídeo mostra a solução (1:30).</p>
+ </div></div>
+</template>
+
+<template id="t-whatsapp">
+<style>
+.wa h2{font-size:clamp(28px,4vw,46px);color:var(--pet);max-width:20ch}
+.cmp{width:100%;border-collapse:collapse;margin-top:22px;font-size:16px}
+.cmp th,.cmp td{padding:12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp th{font-size:14px;color:var(--soft)}.cmp td:nth-child(2){color:#B4461A}.cmp td:nth-child(3){color:var(--tq2);font-weight:600}
+.two{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+</style>
+<div class="lp wa"><div class="logo">join<em>in</em></div>
+ <span class="tag" style="margin-top:16px">Comparativo</span>
+ <h2 style="margin-top:10px">Grupo de WhatsApp como canal oficial da empresa: até quando?</h2>
+ <div class="scroll"><table class="cmp stack"><thead><tr><th>Situação</th><th>Grupo de WhatsApp</th><th>App oficial</th></tr></thead><tbody id="wRows"></tbody></table></div>
+ <div class="two"><button class="btn dark">Ver o app em 20 min</button><button class="btn ghost">Baixar checklist: política de uso do WhatsApp</button></div>
+ <p class="note" style="margin-top:14px">Protótipo. Os pontos de risco precisam de validação do jurídico antes de publicar.</p>
+</div>
+</template>
+
+<script>
+{
+const P=[["calculadora","Calculadora"],["quiz","Quiz de diagnóstico"],["abm","Página por conta (ABM)"],["demo","Página de demo"],["advertorial","Advertorial"],["vsl","Página de vídeo (VSL)"],["whatsapp","Comparativo WhatsApp"]];
+const WHY={calculadora:[["Inspiração","Blink: calculadora de custo de não agir"],["Para que serve","Transforma a dor do fechamento em R$ e horas; qualifica pelo porte informado"],["Teste","Contra a demo direta no Google de holerite e RH digital"]],
+quiz:[["Inspiração","Gancho 5x2 que já roda nos anúncios da Joinin"],["Para que serve","Diagnóstico de prontidão; qualifica sem formulário"],["Teste","Contra o formulário nativo do Kit Jornada"]],
+abm:[["Inspiração","Páginas por conta de ABM"],["Para que serve","Acelerar negócios abertos; enviar a outros decisores da conta"],["Teste","Tempo de ciclo com página × sem página"]],
+demo:[["Inspiração","LumApps e Staffbase: promessa curta, prova perto do botão"],["Para que serve","Tráfego quente do Google e retargeting"],["Teste","Contra a /agende-uma-demonstracao atual"]],
+advertorial:[["Inspiração","Matéria patrocinada com caso real"],["Para que serve","Público frio do Meta e LinkedIn sem cara de anúncio"],["Teste","Scroll de 50% e cliques no CTA × LP de demo"]],
+vsl:[["Inspiração","Workvivo: vídeo no topo da página"],["Para que serve","Retargeting de quem já visitou"],["Teste","Retenção até 1:30 e agendas em 30 dias"]],
+whatsapp:[["Inspiração","Páginas comparativas contra o “concorrente real”"],["Para que serve","Termos de WhatsApp no Google; isca leve de checklist"],["Teste","Divisão entre lead de checklist e de demo"]]};
+const $=s=>document.querySelector(s);
+const brl=n=>"R$ "+Math.round(n).toLocaleString("pt-BR");
+const icp=(col,set)=>col>=+$("#pMin").value&&($("#pSet").value==="all"||set==="ind");
+const route=(ok,extra)=>ok?`<div class="route sdr"><b>→ Vai para o SDR com alerta.</b> ${extra||"Contato em até 15 minutos no horário comercial."}</div>`:`<div class="route nut"><b>→ Vai para nutrição.</b> Recebe o material por e-mail e entra nos disparos; não ocupa o SDR.</div>`;
+const tabs=$("#tabs");tabs.innerHTML=P.map(([k,n])=>`<a href="#${k}">${n}</a>`).join("");
+function why(k){return `<div class="why">${WHY[k].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join("")}</div>`}
+function frame(k,url){return `<div class="frame"><div class="bar"><i></i><i></i><i></i><span>joinin.com.br/${url}</span></div><div id="pg"></div></div>${why(k)}`}
+const INIT={calculadora(){
+ const pr={folha:1.4,custo:1.6,min:3,hora:45,via:8,minv:12,avisos:6,nl:{papel:.45,whats:.35,email:.7,app:.1},ret:6,horaop:28};
+ const defs=[["folha","Holerites por pessoa/mês"],["custo","Custo por holerite impresso (R$)"],["min","Minutos para entregar cada um"],["hora","Custo-hora do DP (R$)"],["via","% que pede 2ª via por mês"],["minv","Minutos por 2ª via"],["avisos","Comunicados por mês"],["ret","Minutos perdidos por aviso não lido"],["horaop","Custo-hora do operador (R$)"]];
+ $("#cPrm").innerHTML=defs.map(([k,n])=>`<label for="p_${k}">${n}</label><input id="p_${k}" type="number" step="any" value="${pr[k]}">`).join("");
+ let can="papel";
+ const calc=()=>{defs.forEach(([k])=>pr[k]=+$("#p_"+k).value||0);
+  const c=+$("#cCol").value;$("#cColV").textContent=c.toLocaleString("pt-BR");
+  const papel=can==="app"?0:c*pr.folha*12*pr.custo, entrega=can==="app"?0:c*pr.folha*12*pr.min/60*pr.hora, via=c*pr.via/100*12*pr.minv/60*pr.hora*(can==="app"?.2:1), aviso=c*pr.avisos*12*pr.nl[can]*pr.ret/60*pr.horaop;
+  const rows=[["Impressão e envelope",papel],["Entrega pelo DP e líderes",entrega],["Segunda via e dúvidas",via],["Avisos não lidos (retrabalho)",aviso]];
+  const tot=rows.reduce((a,r)=>a+r[1],0),mx=Math.max(...rows.map(r=>r[1]),1);
+  $("#cTot").textContent=brl(tot);$("#cHrs").textContent=Math.round((entrega+via)/pr.hora).toLocaleString("pt-BR")+" horas do DP por ano";
+  $("#cRows").innerHTML=rows.map(([n,v])=>`<div class="r"><span>${n}</span><span class="b" style="width:${Math.max(2,v/mx*100)}%"></span><span class="v">${brl(v)}</span></div>`).join("");};
+ $("#cCan").onclick=e=>{const b=e.target.closest("button");if(!b)return;can=b.dataset.v;[...$("#cCan").children].forEach(x=>x.setAttribute("aria-pressed",x===b));calc()};
+ $("#cCol").oninput=calc;$("#cPrm").oninput=calc;
+ $("#cOpen").onclick=()=>{$("#cForm").hidden=false;$("#cOpen").hidden=true};
+ $("#cForm").onsubmit=e=>{e.preventDefault();$("#cForm").hidden=true;$("#cRoute").innerHTML=route(icp(+$("#cCol").value,$("#cSet").value),"O SDR liga com o número desta conta na mão.")};
+ calc();},
+quiz(){
+ const Q=[["Quantos colaboradores trabalham em turno ou escala?",[["Até 100",80],["100 a 499",300],["500 a 999",700],["1.000 ou mais",2000]],"col"],
+ ["Qual o setor da empresa?",[["Indústria","ind"],["Varejo","var"],["Serviços","srv"],["Outro","out"]],"set"],
+ ["Como o colaborador fica sabendo de uma mudança de escala?",[["Mural",2],["Grupo de WhatsApp",2],["O líder avisa",1],["App da empresa",0]],"p"],
+ ["Vocês conseguem saber quem leu o aviso?",[["Sim",0],["Em parte",1],["Não",2]],"p"],
+ ["A nova escala de 16/12 já foi comunicada a todos os turnos?",[["Sim, com confirmação",0],["Comunicada, sem confirmação",1],["Ainda não",2]],"p"],
+ ["Qual é o seu cargo?",[["RH ou DP",1],["Comunicação",1],["Operações",1],["Diretoria",1],["Outro",0]],"c"]];
+ let i=0,a={col:0,set:"",p:0};const el=$("#qz");
+ const R=[["Atrasada para 16/12","Comunicação manual e sem confirmação de leitura. Plano em 4 passos:",["Feche a nova escala por unidade","Avise todos os turnos com um único comunicado","Peça confirmação de leitura","Lembre 48h antes"]],["No caminho","Escala definida, mas falta saber quem recebeu:",["Separe o aviso por turno","Acompanhe quem leu","Responda dúvidas num canal oficial"]],["Pronta","Boa estrutura. Mantenha o calendário do DP de 2027 por perto.",["Revise a escala de 2027 (40h)","Planeje o próximo comunicado"]]];
+ const show=()=>{if(i<Q.length){const [q,o]=Q[i];el.innerHTML=`<span class="tag">A 5x2 começa em 16/12</span><h2 style="margin-top:12px">Sua empresa está pronta?</h2><div class="prog"><div style="width:${i/Q.length*100}%"></div></div><div class="note">Pergunta ${i+1} de ${Q.length}</div><h3 style="font-size:24px;margin-top:14px">${q}</h3><div class="opts">${o.map((x,j)=>`<button data-j="${j}">${x[0]}</button>`).join("")}</div>`;
+  el.querySelector(".opts").onclick=e=>{const b=e.target.closest("button");if(!b)return;const [,v]=Q[i][1][+b.dataset.j],k=Q[i][2];if(k==="col")a.col=v;else if(k==="set")a.set=v;else if(k==="p")a.p+=v;i++;show()};}
+  else if(i===Q.length){el.innerHTML=`<h2>Seu diagnóstico está pronto</h2><p>Para onde enviamos o plano de ação?</p><form class="opts" id="qf"><input required type="email" placeholder="E-mail corporativo" aria-label="E-mail corporativo"><input placeholder="WhatsApp (opcional)" aria-label="WhatsApp"><button class="btn dark">Ver meu resultado</button></form>`;
+  $("#qf").onsubmit=e=>{e.preventDefault();i++;show()};}
+  else{const r=R[a.p>=4?0:a.p>=2?1:2];el.innerHTML=`<div class="qres"><span class="tag">Resultado</span><h3 style="margin-top:8px">${r[0]}</h3><p>${r[1]}</p>${r[2].map((s,n)=>`<div class="step"><b>${n+1}</b><span>${s}</span></div>`).join("")}</div>${route(icp(a.col,a.set),"A tela já mostra a agenda do SDR para escolher horário.")}<button class="btn ghost" style="margin-top:14px" id="qa">Refazer</button>`;$("#qa").onclick=()=>{i=0;a={col:0,set:"",p:0};show()};}};
+ show();},
+abm(){const f=()=>{const e=$("#aEmp").value||"Sua empresa",s=$("#aSet").value,c=(+$("#aCol").value||0).toLocaleString("pt-BR"),u=$("#aUni").value,x=$("#aExe").value.split(",")[0];
+ $("#aEmp2").textContent=e;$("#aTit").textContent=`${e}, veja como a Joinin ficaria nas suas ${u} unidades.`;$("#aSub").textContent=`${c} colaboradores de ${s} recebendo holerite, comunicados e escala no celular, com confirmação de leitura por unidade e turno.`;
+ $("#aExe2").textContent=x;$("#aVid").textContent=`Vídeo de 2 min: ${x} explica a proposta para ${e}`;$("#aProp").textContent=`Plano para ${c} colaboradores em ${u} unidades, com app do colaborador, comunicação segmentada e integração com a folha atual.`};
+ document.querySelectorAll(".cfg input").forEach(i=>i.oninput=f);f();$("#aCta").onclick=()=>$("#aMsg").textContent="Abriria a agenda do executivo, já com o negócio identificado no HubSpot.";},
+demo(){const T={a:"Seu comunicado chega a quem não tem e-mail nem computador.",b:"Holerite, férias, ponto e avisos no celular de quem não tem computador."};
+ const ab=document.querySelector(".ab");const set=v=>{$("#dTit").textContent=T[v];[...ab.children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v))};ab.onclick=e=>{const b=e.target.closest("button");if(b)set(b.dataset.v)};set("a");
+ $("#dForm").onsubmit=e=>{e.preventDefault();const ok=icp(+$("#dCol").value,$("#dSet").value),t=$("#dThanks");t.hidden=false;
+  t.innerHTML=`<h3 style="font-size:28px">Obrigado! ${ok?"Escolha um horário agora:":"Recebemos seu pedido."}</h3>${ok?`<div class="slots">${["Hoje 15:00","Hoje 16:30","Amanhã 09:00","Amanhã 10:30","Amanhã 14:00","Sex 11:00"].map(s=>`<button>${s}</button>`).join("")}</div>`:`<p>Enviamos um tour de 3 minutos para o seu e-mail.</p>`}${route(ok)}`;t.scrollIntoView({behavior:"smooth"})};},
+advertorial(){},
+vsl(){const S=[["0:00","Segunda, 6h. Metade do turno não sabia da nova escala."],["0:15","Mural, grupo de WhatsApp, e-mail que o operador não tem."],["0:50","Falta, hora extra, retrabalho. E a 5x2 chegando."],["1:30","O RH envia por unidade e turno. O gestor vê quem leu."],["2:30","Tramontina: 93% de adesão."],["3:10","Funciona em cima da sua folha. Vamos conversar?"]];
+ $("#vChap").innerHTML=S.map(s=>`<span>${s[0]}</span>`).join("");let t=null;
+ $(".player").onclick=()=>{if(t)return;let k=0;const step=()=>{$("#vScene").textContent=S[k][1];[...$("#vChap").children].forEach((c,n)=>c.classList.toggle("on",n===k));$("#vBar").style.width=((k+1)/S.length*100)+"%";if(k===3)$("#vCta").classList.add("show");k++;if(k<S.length)t=setTimeout(step,3000);else t=null};step()};},
+whatsapp(){const W=[["Número pessoal do colaborador","Exposto a todo o grupo","Não aparece"],["Mensagem fora do horário","Chega a qualquer hora","Envio agendado por turno"],["Quem leu o aviso","Sem registro confiável","Confirmação de leitura por pessoa"],["Ex-colaborador","Continua no grupo até alguém tirar","Sai com o desligamento na folha"],["Aviso para um turno só","Vários grupos manuais","Segmentação por unidade e turno"]];
+ $("#wRows").innerHTML=W.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");}};
+const URL={calculadora:"calculadora-custo-holerite",quiz:"diagnostico-5x2",abm:"para/irani",demo:"demo-industria",advertorial:"conteudo/tramontina",vsl:"o-aviso-que-nao-chegou",whatsapp:"whatsapp-x-app-oficial"};
+function go(){const k=(location.hash.slice(1)||"calculadora");const key=P.some(p=>p[0]===k)?k:"calculadora";
+ [...tabs.children].forEach(a=>{if(a.getAttribute("href")==="#"+key)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ $("#stage").innerHTML=frame(key,URL[key]);$("#pg").appendChild($("#t-"+key).content.cloneNode(true));INIT[key]();}
+addEventListener("hashchange",go);$("#pMin").onchange=$("#pSet").onchange=go;go();
+}
+</script>
+</body>
+</html>
